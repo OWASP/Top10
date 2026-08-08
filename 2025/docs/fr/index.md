@@ -26,15 +26,15 @@ Commencez par l'[Introduction](0x00_2025-Introduction.md) pour découvrir les no
 
 1. [A01:2025 - Contrôles d'accès défaillants](A01_2025-Broken_Access_Control.md)
 2. [A02:2025 - Mauvaise configuration de sécurité](A02_2025-Security_Misconfiguration.md)
-3. [A03:2025 - Défaillances de la nomenclature logicielle](A03_2025-Software_Supply_Chain_Failures.md)
+3. [A03:2025 - Défaillances de la chaîne d'approvisionnement logicielle](A03_2025-Software_Supply_Chain_Failures.md)
 4. [A04:2025 - Défaillances cryptographiques](A04_2025-Cryptographic_Failures.md)
 5. [A05:2025 - Injection](A05_2025-Injection.md)
 6. [A06:2025 - Conception non sécurisée](A06_2025-Insecure_Design.md)
 7. [A07:2025 - Défaillances de l'authentification](A07_2025-Authentication_Failures.md)
-8. [A08:2025 - Manque d'intégrité des données ou du logiciel](A08_2025-Software_or_Data_Integrity_Failures.md)
-9. [A09:2025 - Carence des systèmes de contrôle et d'alerte](A09_2025-Security_Logging_and_Alerting_Failures.md)
-10. [A10:2025 - Mauvaise gestion des exceptions](A10_2025-Mishandling_of_Exceptional_Conditions.md)
+8. [A08:2025 - Défaillances d'intégrité du logiciel ou des données](A08_2025-Software_or_Data_Integrity_Failures.md)
+9. [A09:2025 - Défaillances de la journalisation et des alertes de sécurité](A09_2025-Security_Logging_and_Alerting_Failures.md)
+10. [A10:2025 - Mauvaise gestion des conditions exceptionnelles](A10_2025-Mishandling_of_Exceptional_Conditions.md)
 
 ---
 
-**Remarque :** Les traductions seront ajoutées dès qu'elles seront disponibles.
+**Remarque :** Les traductions françaises sont disponibles pour l'ensemble des pages de cette édition.
