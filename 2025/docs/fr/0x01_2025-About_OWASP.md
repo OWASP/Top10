@@ -4,7 +4,7 @@ L'Open Worldwide Application Security Project (OWASP) est une communauté ouvert
 
 À l'OWASP, vous trouverez gratuitement et librement accessibles :
 
-- des outils et des normes de sécurité des applications ;
+- des outils et des normes pour la sécurité des applications ;
 - des travaux de recherche de pointe ;
 - des contrôles et des bibliothèques de sécurité standard ;
 - des ouvrages complets sur les tests de sécurité des applications, le développement de code sécurisé et la revue de code sécurisé ;
