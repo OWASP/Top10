@@ -10,7 +10,7 @@ L'Open Worldwide Application Security Project (OWASP) est une communauté ouvert
 - des ouvrages complets sur les tests de sécurité des applications, le développement de code sécurisé et sa revue ;
 - des présentations et des [vidéos](https://www.youtube.com/user/OWASPGLOBAL) ;
 - des [aide-mémoire](https://cheatsheetseries.owasp.org/) sur de nombreux sujets courants ;
-- des [réunions de chapitres](https://owasp.org/chapters/) organisées partout dans le monde et en ligne ;
+- des [réunions organisées par les chapitres OWASP](https://owasp.org/chapters/), partout dans le monde et en ligne ;
 - des [événements, formations et conférences](https://owasp.org/events/) ;
 - des [groupes Google](https://groups.google.com/g/owasp).
 
