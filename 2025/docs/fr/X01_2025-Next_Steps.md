@@ -146,7 +146,7 @@ Pour prévenir ce type de vulnérabilité, vous devez concevoir vos systèmes en
 
 ### Contexte
 
-Des langages comme Java, C#, JavaScript/TypeScript (Node.js), Go et Rust « sûr » assurent la sécurité de la mémoire. Les problèmes de gestion de la mémoire surviennent surtout dans les langages qui ne garantissent pas cette sécurité, comme C et C++. Cette catégorie a obtenu le score le plus faible dans l'enquête communautaire et un score faible dans les données, malgré le troisième plus grand nombre de CVE associés. Nous pensons que cela s'explique par la prédominance des applications web sur les applications de bureau plus traditionnelles. Les vulnérabilités de gestion de la mémoire obtiennent fréquemment les scores CVSS les plus élevés.
+Des langages comme Java, C#, JavaScript/TypeScript (Node.js), Go et Rust dans son sous-ensemble sûr garantissent la sécurité de la mémoire. Les problèmes de gestion de la mémoire surviennent surtout dans les langages qui ne garantissent pas cette sécurité, comme C et C++. Cette catégorie a obtenu le score le plus faible dans l'enquête communautaire et un score faible dans les données, malgré le troisième plus grand nombre de CVE associés. Nous pensons que cela s'explique par la prédominance des applications web sur les applications de bureau plus traditionnelles. Les vulnérabilités de gestion de la mémoire obtiennent fréquemment les scores CVSS les plus élevés.
 
 ### Tableau des scores
 
@@ -206,7 +206,7 @@ Les défaillances de gestion de la mémoire peuvent se produire lorsque :
 * vous créez des erreurs de décalage d'une unité (vous comptez à partir de 1 au lieu de zéro) ;
 * vous tentez d'accéder à un objet après sa libération ;
 * vous utilisez des variables non initialisées ;
-* vous fuyez de la mémoire ou utilisez toute la mémoire disponible à la suite d'une erreur, jusqu'à faire échouer notre application.
+* vous fuyez de la mémoire ou utilisez toute la mémoire disponible à la suite d'une erreur, jusqu'à faire échouer votre application.
 
 Les défaillances de gestion de la mémoire peuvent entraîner la défaillance de l'application, voire du système entier ; voir également [X01:2025 - Manque de résilience des applications](#x012025-manque-de-résilience-des-applications).
 
