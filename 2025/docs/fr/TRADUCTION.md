@@ -38,3 +38,11 @@ La référence historique est [`2017/fr/TRADUCTION.md`](../../../2017/fr/TRADUCT
 * Les titres de CWE sont traduits, mais leur identifiant et leur lien MITRE sont inchangés.
 * Les exemples de code, commandes, URL, noms de paramètres et valeurs de configuration restent inchangés.
 * Les pourcentages et les scores numériques restent ceux de la source ; les nombres dans le texte courant utilisent la convention française lorsque cela améliore la lisibilité.
+
+## Incohérences de la source à vérifier
+
+Ces points ne relèvent pas d'un choix de traduction, mais les versions anglaises consultées ne sont pas entièrement cohérentes. Ils sont conservés dans les pages françaises afin de ne pas modifier silencieusement le contenu source.
+
+* **A03 :** le paragraphe de contexte cite *CWE-477 - Use of Obsolete Function*, tandis que la liste des CWE associées cite *CWE-447 - Use of Obsolete Function*. La valeur et le lien MITRE corrects doivent être confirmés avant publication.
+* **A05 / Introduction :** l'introduction générale parle de 38 CWE pour A05, alors que la page A05 et son tableau indiquent 37 CWE. La valeur de référence doit être confirmée.
+* **X01 :** le tableau et le contexte annoncent 16 CWE, mais la liste publiée dans la source contient davantage d'éléments qui semblent provenir d'une autre catégorie. La liste complète doit être confirmée.
