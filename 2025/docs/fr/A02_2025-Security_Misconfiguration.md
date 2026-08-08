@@ -2,7 +2,7 @@
 
 ## Contexte
 
-Passant de la 5e place dans l'édition précédente à la 2e, 100 % des applications testées présentaient une forme quelconque de mauvaise configuration, avec un taux d'incidence moyen de 3,00 % et plus de 719 000 occurrences d'une énumération des faiblesses courantes (CWE) dans cette catégorie de risque. Alors que les logiciels deviennent de plus en plus configurables, il n'est pas surprenant de voir cette catégorie progresser. Parmi les CWE notables figurent *CWE-16 : Configuration* et *CWE-611 : Restriction incorrecte d'une référence à une entité externe XML (XXE)*.
+Passant de la 5e place dans l'édition précédente à la 2e place, 100 % des applications testées présentaient une forme quelconque de mauvaise configuration, avec un taux d'incidence moyen de 3,00 % et plus de 719 000 occurrences d'une CWE dans cette catégorie de risque. Alors que les logiciels deviennent de plus en plus configurables, il n'est pas surprenant de voir cette catégorie progresser. Parmi les CWE notables figurent *CWE-16 : Configuration* et *CWE-611 : Restriction incorrecte d'une référence à une entité externe XML (XXE)*.
 
 ## Tableau des scores
 
@@ -84,7 +84,7 @@ Des processus d'installation sécurisés doivent être mis en place, notamment :
 
 **Scénario n° 1 :** le serveur d'application contient des applications d'exemple qui n'ont pas été supprimées du serveur de production. Ces applications d'exemple présentent des failles de sécurité connues que les attaquants utilisent pour compromettre le serveur. Supposons que l'une de ces applications soit la console d'administration et que les comptes par défaut n'aient pas été modifiés. L'attaquant se connecte alors avec le mot de passe par défaut et prend le contrôle du serveur.
 
-**Scénario n° 2 :** l'énumération des répertoires n'est pas désactivée sur le serveur. Un attaquant découvre qu'il peut simplement lister les répertoires. Il trouve et télécharge les classes Java compilées, qu'il décompile et rétro-ingénierie afin d'en examiner le code. Il découvre ensuite une grave faille de contrôle d'accès dans l'application.
+**Scénario n° 2 :** l'énumération des répertoires n'est pas désactivée sur le serveur. Un attaquant découvre qu'il peut simplement lister les répertoires. Il trouve et télécharge les classes Java compilées, les décompile et en fait la rétro-ingénierie afin d'en examiner le code. Il découvre ensuite une grave faille de contrôle d'accès dans l'application.
 
 **Scénario n° 3 :** la configuration du serveur d'application autorise le renvoi aux utilisateurs de messages d'erreur détaillés, tels que des traces de pile. Cela peut exposer des informations sensibles ou des faiblesses sous-jacentes, par exemple des versions de composants connues pour être vulnérables.
 
