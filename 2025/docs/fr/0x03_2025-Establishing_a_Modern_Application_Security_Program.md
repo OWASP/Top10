@@ -96,7 +96,7 @@ Si vous démarrez un programme de zéro, ou si OWASP SAMM ou DSOMM vous semblent
 
 * Pour améliorer le processus suivi par votre organisation lors de la construction d'applications et d'API, l'OWASP recommande le [Software Assurance Maturity Model (SAMM)](https://owasp.org/www-project-samm/). Ce modèle aide les organisations à élaborer et à mettre en œuvre une stratégie de sécurité logicielle adaptée aux risques particuliers auxquels elles sont confrontées.
 
-* Formez vos développeurs logiciels au codage sécurisé et à toute autre compétence qui peut les aider à créer des applications plus robustes et plus sécurisées.
+* Formez vos développeurs logiciels aux pratiques de développement sécurisé et à toute autre compétence qui peut les aider à créer des applications plus robustes et plus sécurisées.
 
 * Effectuez des revues de code ; consultez l'[aide-mémoire OWASP sur la revue de code sécurisé](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html).
 
