@@ -53,7 +53,7 @@ Les défaillances de la journalisation et des alertes de sécurité conservent l
 
 Sans journalisation ni surveillance, les attaques et les compromissions ne peuvent pas être détectées ; sans alertes, il est très difficile de réagir rapidement et efficacement lors d'un incident de sécurité. Une journalisation, une surveillance continue, une détection ou des alertes insuffisantes pour déclencher des réponses actives peuvent se manifester lorsque :
 
-* les événements auditable, tels que les connexions, les échecs de connexion et les transactions de grande valeur, ne sont pas journalisés ou le sont de manière incohérente (par exemple, seuls les succès de connexion sont journalisés, et non les tentatives échouées) ;
+* les événements auditables, tels que les connexions, les échecs de connexion et les transactions de grande valeur, ne sont pas journalisés ou le sont de manière incohérente (par exemple, seuls les succès de connexion sont journalisés, et non les tentatives échouées) ;
 * les avertissements et les erreurs ne produisent aucun message de journalisation, ou produisent des messages insuffisants ou peu clairs ;
 * l'intégrité des journaux n'est pas correctement protégée contre les altérations ;
 * les journaux des applications et des API ne sont pas surveillés pour détecter les activités suspectes ;
