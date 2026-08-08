@@ -1,32 +1,30 @@
-# A05:2025 Injection ![icon](../assets/TOP_10_Icons_Final_Injection.png){: style="height:80px;width:80px" align="right"}
+# A05:2025 Injection ![icône](../assets/TOP_10_Icons_Final_Injection.png){: style="height:80px;width:80px" align="right"}
 
-## Background. 
+## Contexte
 
-Injection falls two spots from #3 to #5 in the ranking, maintaining its position relative to A04:2025-Cryptographic Failures and A06:2025-Insecure Design. Injection is one of the most tested categories with 100% of applications tested for some form of injection. It had the greatest number of CVEs for any category, with 37 CWEs in this category. Injection includes Cross-site Scripting (high frequency/low impact) with more than 30k CVEs and SQL Injection (low frequency/high impact) with more than 14k CVEs. The massive number of reported CVEs for CWE-79 Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') brings down the average weighted impact of this category. 
+L'injection recule de deux places, de la 3e à la 5e, tout en conservant sa position relative à A04:2025 - Défaillances cryptographiques et A06:2025 - Conception non sécurisée. L'injection est l'une des catégories les plus testées : 100 % des applications testées l'ont été pour une forme quelconque d'injection. Elle possède le plus grand nombre de CVE de toutes les catégories, avec 37 CWE dans cette catégorie. L'injection comprend les scripts intersites (fréquence élevée et impact faible), avec plus de 30 000 CVE, et les injections SQL (fréquence faible et impact élevé), avec plus de 14 000 CVE. Le nombre très important de CVE signalés pour la CWE-79, Neutralisation incorrecte des entrées lors de la génération d'une page web (« scripts intersites »), fait baisser l'impact moyen pondéré de cette catégorie.
 
-
-## Score table.
-
+## Tableau des scores
 
 <table>
   <tr>
-   <td>CWEs Mapped 
+   <td>CWE associées
    </td>
-   <td>Max Incidence Rate
+   <td>Taux d'incidence maximal
    </td>
-   <td>Avg Incidence Rate
+   <td>Taux d'incidence moyen
    </td>
-   <td>Max Coverage
+   <td>Couverture maximale
    </td>
-   <td>Avg Coverage
+   <td>Couverture moyenne
    </td>
-   <td>Avg Weighted Exploit
+   <td>Exploitabilité moyenne pondérée
    </td>
-   <td>Avg Weighted Impact
+   <td>Impact moyen pondéré
    </td>
-   <td>Total Occurrences
+   <td>Total des occurrences
    </td>
-   <td>Total CVEs
+   <td>Total des CVE
    </td>
   </tr>
   <tr>
@@ -51,159 +49,118 @@ Injection falls two spots from #3 to #5 in the ranking, maintaining its position
   </tr>
 </table>
 
+## Description
 
+Une vulnérabilité d'injection est une faille applicative qui permet d'envoyer une entrée utilisateur non fiable à un interpréteur (par exemple un navigateur, une base de données ou la ligne de commande) et de faire exécuter par cet interpréteur une partie de cette entrée en tant que commandes.
 
-## Description. 
+Une application est vulnérable aux attaques lorsque :
 
-An injection vulnerability is an application flaw that allows untrusted user input to be sent to an interpreter (e.g. a browser, database, the command line) and causes the interpreter to execute parts of that input as commands. 
+* les données fournies par l'utilisateur ne sont pas validées, filtrées ou nettoyées par l'application ;
+* des requêtes dynamiques ou des appels non paramétrés, sans échappement adapté au contexte, sont utilisés directement dans l'interpréteur ;
+* des données non nettoyées sont utilisées dans des paramètres de recherche d'un mapping objet-relationnel (ORM) pour extraire d'autres enregistrements sensibles ;
+* des données potentiellement hostiles sont utilisées ou concaténées directement. La requête SQL ou la commande contient alors à la fois la structure et les données malveillantes dans des requêtes, commandes ou procédures stockées dynamiques.
 
-An application is vulnerable to attack when:
+Parmi les injections les plus courantes figurent les injections SQL, NoSQL, de commandes système, de mapping objet-relationnel (ORM), LDAP et de langage d'expression (EL) ou de bibliothèque de navigation dans les graphes d'objets (OGNL). Le concept est identique pour tous les interpréteurs. La détection est optimale lorsqu'elle combine la revue du code source et les tests automatisés (y compris le fuzzing) de tous les paramètres, en-têtes, URL, cookies et entrées de données JSON, SOAP et XML. L'ajout d'outils de test de sécurité des applications statiques (SAST), dynamiques (DAST) et interactifs (IAST) au pipeline CI/CD peut également aider à identifier les failles d'injection avant le déploiement en production.
 
-* User-supplied data is not validated, filtered, or sanitized by the application.
-* Dynamic queries or non-parameterized calls without context-aware escaping are used directly in the interpreter.
-* Unsanitized data is used within object-relational mapping (ORM) search parameters to extract additional, sensitive records.
-* Potentially hostile data is directly used or concatenated. The SQL or command contains the structure and malicious data in dynamic queries, commands, or stored procedures.
+Une catégorie apparentée de vulnérabilités d'injection est devenue courante dans les LLM. Elle est traitée séparément dans l'[OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/), plus précisément dans [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
 
-Some of the more common injections are SQL, NoSQL, OS command, Object Relational Mapping (ORM), LDAP, and Expression Language (EL) or Object Graph Navigation Library (OGNL) injection. The concept is identical among all interpreters. Detection is best achieved by a combination of source code review along with automated testing (including fuzzing) of all parameters, headers, URL, cookies, JSON, SOAP, and XML data inputs. The addition of static (SAST), dynamic (DAST), and interactive (IAST) application security testing tools into the CI/CD pipeline can also be helpful to identify injection flaws before production deployment.
+## Comment s'en prémunir
 
-A related class of injection vulnerabilities has become common in LLMs. These are discussed separately in the [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/), specifically [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+Le meilleur moyen de prévenir les injections consiste à séparer les données des commandes et des requêtes :
 
+* l'option privilégiée consiste à utiliser une API sûre qui évite entièrement l'interpréteur, fournit une interface paramétrée ou permet de migrer vers des outils de mapping objet-relationnel (ORM) ;
+**Remarque :** même paramétrées, les procédures stockées peuvent toujours introduire une injection SQL si PL/SQL ou T-SQL concatène les requêtes et les données, ou exécute des données hostiles avec `EXECUTE IMMEDIATE` ou `exec()`.
 
-## How to prevent. 
+Lorsque la séparation des données et des commandes est impossible, vous pouvez réduire les risques avec les techniques suivantes :
 
-The best means to prevent injection requires keeping data separate from commands and queries:
+* utiliser une validation positive des entrées côté serveur. Il ne s'agit pas d'une défense complète, car de nombreuses applications nécessitent des caractères spéciaux, notamment dans les zones de texte ou les API d'applications mobiles ;
+* pour les requêtes dynamiques restantes, échapper les caractères spéciaux à l'aide de la syntaxe d'échappement propre à l'interpréteur concerné ;
+**Remarque :** les structures SQL telles que les noms de tables, les noms de colonnes, etc. ne peuvent pas être échappées ; les noms de structures fournis par l'utilisateur sont donc dangereux. Il s'agit d'un problème fréquent dans les logiciels de génération de rapports.
 
-* The preferred option is to use a safe API, which avoids using the interpreter entirely, provides a parameterized interface, or migrates to Object Relational Mapping Tools (ORMs). 
-**Note:** Even when parameterized, stored procedures can still introduce SQL injection if PL/SQL or T-SQL concatenates queries and data or executes hostile data with EXECUTE IMMEDIATE or exec().
+**Avertissement :** ces techniques nécessitent d'analyser et d'échapper des chaînes complexes, ce qui les rend sujettes aux erreurs et peu robustes face aux changements mineurs du système sous-jacent.
 
-When it is not possible to separate the data from commands, you can reduce threats using the following techniques. 
+## Exemples de scénarios d'attaque
 
-* Use positive server-side input validation. This is not a complete defense as many applications require special characters, such as text areas or APIs for mobile applications.
-* For any residual dynamic queries, escape special characters using the specific escape syntax for that interpreter. 
-**Note:** SQL structures such as table names, column names, and so on cannot be escaped, and thus user-supplied structure names are dangerous. This is a common issue in report-writing software.
-
-**Warning** these techniques involve parsing and escaping complex strings, making them error-prone and not robust in the face of minor changes to the underlying system. 
-
-## Example attack scenarios.
-
-**Scenario #1:** An application uses untrusted data in the construction of the following vulnerable SQL call:
+**Scénario n° 1 :** une application utilise des données non fiables pour construire l'appel SQL vulnérable suivant :
 
 ```
 String query = "SELECT * FROM accounts WHERE custID='" + request.getParameter("id") + "'";
 ```
 
-An attacker modifies the 'id' parameter value in their browser to send: `' OR '1'='1`. For example:
+Un attaquant modifie dans son navigateur la valeur du paramètre `id` afin d'envoyer : `' OR '1'='1`. Par exemple :
 
 ```
 http://example.com/app/accountView?id=' OR '1'='1
 ```
 
-This changes the meaning of the query to return all records from the accounts table. More dangerous attacks could modify or delete data or even invoke stored procedures.
+Cela modifie le sens de la requête, qui renvoie tous les enregistrements de la table des comptes. Des attaques plus dangereuses pourraient modifier ou supprimer des données, voire invoquer des procédures stockées.
 
-**Scenario #2:** An application's blind trust in frameworks may result in queries that are still vulnerable. For example, Hibernate Query Language (HQL):
+**Scénario n° 2 :** la confiance aveugle d'une application dans les frameworks peut entraîner des requêtes qui restent vulnérables. Par exemple, le langage de requête Hibernate (HQL) :
 
 ```
 Query HQLQuery = session.createQuery("FROM accounts WHERE custID='" + request.getParameter("id") + "'");
 ```
 
-An attacker supplies: `' OR custID IS NOT NULL OR custID='`. This bypasses the filter and returns all accounts. While HQL has fewer dangerous functions than raw SQL, it still allows unauthorized data access when user input is concatenated into queries.
+Un attaquant fournit : `' OR custID IS NOT NULL OR custID='`. Il contourne ainsi le filtre et récupère tous les comptes. Même si HQL possède moins de fonctions dangereuses que le SQL brut, il permet toujours un accès non autorisé aux données lorsque l'entrée utilisateur est concaténée aux requêtes.
 
-**Scenario #3:** An application passes user input directly to an OS command:
+**Scénario n° 3 :** une application transmet directement une entrée utilisateur à une commande du système d'exploitation :
 
 ```
 String cmd = "nslookup " + request.getParameter("domain");
 Runtime.getRuntime().exec(cmd);
 ```
 
-An attacker supplies `example.com; cat /etc/passwd` to execute arbitrary commands on the server.
+Un attaquant fournit `example.com; cat /etc/passwd` afin d'exécuter des commandes arbitraires sur le serveur.
 
-## References.
+## Références
 
-* [OWASP Proactive Controls: Secure Database Access](https://owasp.org/www-project-proactive-controls/v3/en/c3-secure-database)
-* [OWASP ASVS: V5 Input Validation and Encoding](https://owasp.org/www-project-application-security-verification-standard)
-* [OWASP Testing Guide: SQL Injection,](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection) [Command Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/12-Testing_for_Command_Injection), and [ORM Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.7-Testing_for_ORM_Injection)
-* [OWASP Cheat Sheet: Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
-* [OWASP Cheat Sheet: SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
-* [OWASP Cheat Sheet: Injection Prevention in Java](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet_in_Java.html)
-* [OWASP Cheat Sheet: Query Parameterization](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html)
-* [OWASP Automated Threats to Web Applications – OAT-014](https://owasp.org/www-project-automated-threats-to-web-applications/)
-* [PortSwigger: Server-side template injection](https://portswigger.net/kb/issues/00101080_serversidetemplateinjection)
-* [Awesome Fuzzing: a list of fuzzing resources](https://github.com/secfigo/Awesome-Fuzzing) 
+* [Contrôles proactifs OWASP : accès sécurisé aux bases de données](https://owasp.org/www-project-proactive-controls/v3/en/c3-secure-database)
+* [OWASP ASVS : V5 Validation et encodage des entrées](https://owasp.org/www-project-application-security-verification-standard)
+* [Guide de test OWASP : injection SQL](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection), [injection de commandes](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/12-Testing_for_Command_Injection) et [injection ORM](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.7-Testing_for_ORM_Injection)
+* [Aide-mémoire OWASP : prévention des injections](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
+* [Aide-mémoire OWASP : prévention des injections SQL](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+* [Aide-mémoire OWASP : prévention des injections en Java](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet_in_Java.html)
+* [Aide-mémoire OWASP : paramétrage des requêtes](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html)
+* [Menaces automatisées contre les applications web OWASP – OAT-014](https://owasp.org/www-project-automated-threats-to-web-applications/)
+* [PortSwigger : injection de modèles côté serveur](https://portswigger.net/kb/issues/00101080_serversidetemplateinjection)
+* [Awesome Fuzzing : liste de ressources de fuzzing](https://github.com/secfigo/Awesome-Fuzzing)
 
+## Liste des CWE associées
 
-
-## List of Mapped CWEs
-
-* [CWE-20 Improper Input Validation](https://cwe.mitre.org/data/definitions/20.html)
-
-* [CWE-74 Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')](https://cwe.mitre.org/data/definitions/74.html)
-
-* [CWE-76 Improper Neutralization of Equivalent Special Elements](https://cwe.mitre.org/data/definitions/76.html)
-
-* [CWE-77 Improper Neutralization of Special Elements used in a Command ('Command Injection')](https://cwe.mitre.org/data/definitions/77.html)
-
-* [CWE-78 Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')](https://cwe.mitre.org/data/definitions/78.html)
-
-* [CWE-79 Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')](https://cwe.mitre.org/data/definitions/79.html)
-
-* [CWE-80 Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)](https://cwe.mitre.org/data/definitions/80.html)
-
-* [CWE-83 Improper Neutralization of Script in Attributes in a Web Page](https://cwe.mitre.org/data/definitions/83.html)
-
-* [CWE-86 Improper Neutralization of Invalid Characters in Identifiers in Web Pages](https://cwe.mitre.org/data/definitions/86.html)
-
-* [CWE-88 Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')](https://cwe.mitre.org/data/definitions/88.html)
-
-* [CWE-89 Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')](https://cwe.mitre.org/data/definitions/89.html)
-
-* [CWE-90 Improper Neutralization of Special Elements used in an LDAP Query ('LDAP Injection')](https://cwe.mitre.org/data/definitions/90.html)
-
-* [CWE-91 XML Injection (aka Blind XPath Injection)](https://cwe.mitre.org/data/definitions/91.html)
-
-* [CWE-93 Improper Neutralization of CRLF Sequences ('CRLF Injection')](https://cwe.mitre.org/data/definitions/93.html)
-
-* [CWE-94 Improper Control of Generation of Code ('Code Injection')](https://cwe.mitre.org/data/definitions/94.html)
-
-* [CWE-95 Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')](https://cwe.mitre.org/data/definitions/95.html)
-
-* [CWE-96 Improper Neutralization of Directives in Statically Saved Code ('Static Code Injection')](https://cwe.mitre.org/data/definitions/96.html)
-
-* [CWE-97 Improper Neutralization of Server-Side Includes (SSI) Within a Web Page](https://cwe.mitre.org/data/definitions/97.html)
-
-* [CWE-98 Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion')](https://cwe.mitre.org/data/definitions/98.html)
-
-* [CWE-99 Improper Control of Resource Identifiers ('Resource Injection')](https://cwe.mitre.org/data/definitions/99.html)
-
-* [CWE-103 Struts: Incomplete validate() Method Definition](https://cwe.mitre.org/data/definitions/103.html)
-
-* [CWE-104 Struts: Form Bean Does Not Extend Validation Class](https://cwe.mitre.org/data/definitions/104.html)
-
-* [CWE-112 Missing XML Validation](https://cwe.mitre.org/data/definitions/112.html)
-
-* [CWE-113 Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Response Splitting')](https://cwe.mitre.org/data/definitions/113.html)
-
-* [CWE-114 Process Control](https://cwe.mitre.org/data/definitions/114.html)
-
-* [CWE-115 Misinterpretation of Output](https://cwe.mitre.org/data/definitions/115.html)
-
-* [CWE-116 Improper Encoding or Escaping of Output](https://cwe.mitre.org/data/definitions/116.html)
-
-* [CWE-129 Improper Validation of Array Index](https://cwe.mitre.org/data/definitions/129.html)
-
-* [CWE-159 Improper Handling of Invalid Use of Special Elements](https://cwe.mitre.org/data/definitions/159.html)
-
-* [CWE-470 Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection')](https://cwe.mitre.org/data/definitions/470.html)
-
-* [CWE-493 Critical Public Variable Without Final Modifier](https://cwe.mitre.org/data/definitions/493.html)
-
-* [CWE-500 Public Static Field Not Marked Final](https://cwe.mitre.org/data/definitions/500.html)
-
-* [CWE-564 SQL Injection: Hibernate](https://cwe.mitre.org/data/definitions/564.html)
-
-* [CWE-610 Externally Controlled Reference to a Resource in Another Sphere](https://cwe.mitre.org/data/definitions/610.html)
-
-* [CWE-643 Improper Neutralization of Data within XPath Expressions ('XPath Injection')](https://cwe.mitre.org/data/definitions/643.html)
-
-* [CWE-644 Improper Neutralization of HTTP Headers for Scripting Syntax](https://cwe.mitre.org/data/definitions/644.html)
-
-* [CWE-917 Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection')](https://cwe.mitre.org/data/definitions/917.html)
+* [CWE-20 Validation incorrecte des entrées](https://cwe.mitre.org/data/definitions/20.html)
+* [CWE-74 Neutralisation incorrecte d'éléments spéciaux dans une sortie utilisée par un composant en aval (« injection »)](https://cwe.mitre.org/data/definitions/74.html)
+* [CWE-76 Neutralisation incorrecte d'éléments spéciaux équivalents](https://cwe.mitre.org/data/definitions/76.html)
+* [CWE-77 Neutralisation incorrecte d'éléments spéciaux utilisés dans une commande (« injection de commandes »)](https://cwe.mitre.org/data/definitions/77.html)
+* [CWE-78 Neutralisation incorrecte d'éléments spéciaux utilisés dans une commande système (« injection de commandes système »)](https://cwe.mitre.org/data/definitions/78.html)
+* [CWE-79 Neutralisation incorrecte des entrées lors de la génération d'une page web (« scripts intersites »)](https://cwe.mitre.org/data/definitions/79.html)
+* [CWE-80 Neutralisation incorrecte des balises HTML liées aux scripts dans une page web (XSS de base)](https://cwe.mitre.org/data/definitions/80.html)
+* [CWE-83 Neutralisation incorrecte d'un script dans les attributs d'une page web](https://cwe.mitre.org/data/definitions/83.html)
+* [CWE-86 Neutralisation incorrecte de caractères invalides dans les identifiants des pages web](https://cwe.mitre.org/data/definitions/86.html)
+* [CWE-88 Neutralisation incorrecte des séparateurs d'arguments dans une commande (« injection d'arguments »)](https://cwe.mitre.org/data/definitions/88.html)
+* [CWE-89 Neutralisation incorrecte d'éléments spéciaux utilisés dans une commande SQL (« injection SQL »)](https://cwe.mitre.org/data/definitions/89.html)
+* [CWE-90 Neutralisation incorrecte d'éléments spéciaux utilisés dans une requête LDAP (« injection LDAP »)](https://cwe.mitre.org/data/definitions/90.html)
+* [CWE-91 Injection XML (aussi appelée injection XPath aveugle)](https://cwe.mitre.org/data/definitions/91.html)
+* [CWE-93 Neutralisation incorrecte de séquences CRLF (« injection CRLF »)](https://cwe.mitre.org/data/definitions/93.html)
+* [CWE-94 Contrôle incorrect de la génération de code (« injection de code »)](https://cwe.mitre.org/data/definitions/94.html)
+* [CWE-95 Neutralisation incorrecte de directives dans du code évalué dynamiquement (« injection eval »)](https://cwe.mitre.org/data/definitions/95.html)
+* [CWE-96 Neutralisation incorrecte de directives dans du code enregistré statiquement (« injection de code statique »)](https://cwe.mitre.org/data/definitions/96.html)
+* [CWE-97 Neutralisation incorrecte des inclusions côté serveur (SSI) dans une page web](https://cwe.mitre.org/data/definitions/97.html)
+* [CWE-98 Contrôle incorrect du nom de fichier pour une instruction Include/Require dans un programme PHP (« inclusion de fichier distant PHP »)](https://cwe.mitre.org/data/definitions/98.html)
+* [CWE-99 Contrôle incorrect des identifiants de ressources (« injection de ressource »)](https://cwe.mitre.org/data/definitions/99.html)
+* [CWE-103 Struts : définition incomplète de la méthode validate()](https://cwe.mitre.org/data/definitions/103.html)
+* [CWE-104 Struts : le bean de formulaire n'étend pas la classe de validation](https://cwe.mitre.org/data/definitions/104.html)
+* [CWE-112 Validation XML manquante](https://cwe.mitre.org/data/definitions/112.html)
+* [CWE-113 Neutralisation incorrecte des séquences CRLF dans les en-têtes HTTP (« division de réponse HTTP »)](https://cwe.mitre.org/data/definitions/113.html)
+* [CWE-114 Contrôle des processus](https://cwe.mitre.org/data/definitions/114.html)
+* [CWE-115 Mauvaise interprétation de la sortie](https://cwe.mitre.org/data/definitions/115.html)
+* [CWE-116 Encodage ou échappement incorrect de la sortie](https://cwe.mitre.org/data/definitions/116.html)
+* [CWE-129 Validation incorrecte de l'index d'un tableau](https://cwe.mitre.org/data/definitions/129.html)
+* [CWE-159 Gestion incorrecte de l'utilisation invalide d'éléments spéciaux](https://cwe.mitre.org/data/definitions/159.html)
+* [CWE-470 Utilisation d'une entrée contrôlée de l'extérieur pour sélectionner des classes ou du code (« réflexion non sécurisée »)](https://cwe.mitre.org/data/definitions/470.html)
+* [CWE-493 Variable publique critique sans modificateur final](https://cwe.mitre.org/data/definitions/493.html)
+* [CWE-500 Champ statique public non marqué final](https://cwe.mitre.org/data/definitions/500.html)
+* [CWE-564 Injection SQL : Hibernate](https://cwe.mitre.org/data/definitions/564.html)
+* [CWE-610 Référence contrôlée de l'extérieur vers une ressource d'un autre espace](https://cwe.mitre.org/data/definitions/610.html)
+* [CWE-643 Neutralisation incorrecte de données dans des expressions XPath (« injection XPath »)](https://cwe.mitre.org/data/definitions/643.html)
+* [CWE-644 Neutralisation incorrecte d'en-têtes HTTP pour la syntaxe des scripts](https://cwe.mitre.org/data/definitions/644.html)
+* [CWE-917 Neutralisation incorrecte d'éléments spéciaux utilisés dans une instruction de langage d'expression (« injection de langage d'expression »)](https://cwe.mitre.org/data/definitions/917.html)
