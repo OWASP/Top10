@@ -41,6 +41,7 @@ La référence historique est [`2017/fr/TRADUCTION.md`](../../../2017/fr/TRADUCT
 * Les titres de CWE sont traduits, mais leur identifiant et leur lien MITRE sont inchangés.
 * Les exemples de code, commandes, URL, noms de paramètres et valeurs de configuration restent inchangés.
 * Les pourcentages et les scores numériques restent ceux de la source ; les nombres dans le texte courant utilisent la convention française lorsque cela améliore la lisibilité.
+* Les nombres décimaux utilisent une virgule (`3,80`) et le signe de pourcentage est précédé d'une espace (`3,80 %`). Si la succession d'une virgule de phrase et d'une virgule décimale alourdit la lecture, la phrase est reformulée ; le point décimal anglais n'est pas introduit.
 
 ## Incohérences de la source à vérifier
 
