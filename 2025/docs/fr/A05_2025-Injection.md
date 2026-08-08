@@ -2,7 +2,7 @@
 
 ## Contexte
 
-L'injection recule de deux places, de la 3e à la 5e, tout en conservant sa position relative à A04:2025 - Défaillances cryptographiques et A06:2025 - Conception non sécurisée. L'injection est l'une des catégories les plus testées : 100 % des applications testées l'ont été pour une forme quelconque d'injection. Elle possède le plus grand nombre de CVE de toutes les catégories, avec 37 CWE dans cette catégorie. L'injection comprend les scripts intersites (fréquence élevée et impact faible), avec plus de 30 000 CVE, et les injections SQL (fréquence faible et impact élevé), avec plus de 14 000 CVE. Le nombre très important de CVE signalés pour la CWE-79, Neutralisation incorrecte des entrées lors de la génération d'une page web (« scripts intersites »), fait baisser l'impact moyen pondéré de cette catégorie.
+L'injection recule de deux places, de la 3e à la 5e place, tout en conservant sa position relative à A04:2025 - Défaillances cryptographiques et A06:2025 - Conception non sécurisée. L'injection est l'une des catégories les plus testées : 100 % des applications testées l'ont été pour une forme quelconque d'injection. Elle possède le plus grand nombre de CVE de toutes les catégories, avec 37 CWE dans cette catégorie. L'injection comprend les scripts intersites (fréquence élevée et impact faible), avec plus de 30 000 CVE, et les injections SQL (fréquence faible et impact élevé), avec plus de 14 000 CVE. Le nombre très important de CVE signalés pour la CWE-79, Neutralisation incorrecte des entrées lors de la génération d'une page web (« scripts intersites »), fait baisser l'impact moyen pondéré de cette catégorie.
 
 ## Tableau des scores
 
