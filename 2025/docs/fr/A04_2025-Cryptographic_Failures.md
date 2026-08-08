@@ -2,7 +2,7 @@
 
 ## Contexte
 
-Cette faiblesse recule de deux places, de la 2e à la 4e. Elle porte sur les défaillances liées à l'absence de cryptographie, à une cryptographie insuffisamment robuste, à la fuite de clés cryptographiques et aux erreurs connexes. Trois des énumérations des faiblesses courantes (CWE) les plus fréquentes de ce risque concernent l'utilisation d'un générateur pseudo-aléatoire faible : *CWE-327 : Utilisation d'un algorithme cryptographique compromis ou risqué*, *CWE-331 : Entropie insuffisante*, *CWE-1241 : Utilisation d'un algorithme prévisible dans un générateur de nombres aléatoires* et *CWE-338 : Utilisation d'un générateur pseudo-aléatoire cryptographiquement faible (PRNG)*.
+Cette faiblesse recule de deux places, de la 2e à la 4e place. Elle porte sur les défaillances liées à l'absence de cryptographie, à une cryptographie insuffisamment robuste, à la fuite de clés cryptographiques et aux erreurs connexes. Trois des CWE les plus fréquentes de ce risque concernent l'utilisation d'un générateur pseudo-aléatoire faible : *CWE-327 : Utilisation d'un algorithme cryptographique compromis ou risqué*, *CWE-331 : Entropie insuffisante*, *CWE-1241 : Utilisation d'un algorithme prévisible dans un générateur de nombres aléatoires* et *CWE-338 : Utilisation d'un générateur pseudo-aléatoire cryptographiquement faible (PRNG)*.
 
 ## Tableau des scores
 
