@@ -1,33 +1,30 @@
-# A07:2025 Authentication Failures ![icon](../assets/TOP_10_Icons_Final_Identification_and_Authentication_Failures.png){: style="height:80px;width:80px" align="right"}
+# A07:2025 Défaillances de l'authentification ![icône](../assets/TOP_10_Icons_Final_Identification_and_Authentication_Failures.png){: style="height:80px;width:80px" align="right"}
 
+## Contexte
 
-## Background. 
+Les défaillances de l'authentification conservent leur 7e place, avec un léger changement de nom destiné à mieux refléter les 36 CWE de cette catégorie. Malgré les bénéfices des frameworks standardisés, cette catégorie a conservé son rang de 2021. Parmi les CWE notables figurent *CWE-259 : Utilisation d'un mot de passe codé en dur*, *CWE-297 : Validation incorrecte d'un certificat avec discordance d'hôte*, *CWE-287 : Authentification incorrecte*, *CWE-384 : Fixation de session* et *CWE-798 : Utilisation d'identifiants codés en dur*.
 
-Authentication Failures maintains its position at #7 with a slight name change to more accurately reflect the 36 CWEs in this category. Despite benefits from standardized frameworks, this category has kept its #7 rank from 2021. Notable CWEs included are *CWE-259 Use of Hard-coded Password*, *CWE-297: Improper Validation of Certificate with Host Mismatch*, *CWE-287: Improper Authentication*, *CWE-384: Session Fixation*, and *CWE-798 Use of Hard-coded Credentials*.
-
-
-## Score table.
-
+## Tableau des scores
 
 <table>
   <tr>
-   <td>CWEs Mapped 
+   <td>CWE associées
    </td>
-   <td>Max Incidence Rate
+   <td>Taux d'incidence maximal
    </td>
-   <td>Avg Incidence Rate
+   <td>Taux d'incidence moyen
    </td>
-   <td>Max Coverage
+   <td>Couverture maximale
    </td>
-   <td>Avg Coverage
+   <td>Couverture moyenne
    </td>
-   <td>Avg Weighted Exploit
+   <td>Exploitabilité moyenne pondérée
    </td>
-   <td>Avg Weighted Impact
+   <td>Impact moyen pondéré
    </td>
-   <td>Total Occurrences
+   <td>Total des occurrences
    </td>
-   <td>Total CVEs
+   <td>Total des CVE
    </td>
   </tr>
   <tr>
@@ -52,148 +49,86 @@ Authentication Failures maintains its position at #7 with a slight name change t
   </tr>
 </table>
 
-
-
-## Description. 
-
-When an attacker is able to trick a system into recognizing an invalid or incorrect user as legitimate, this vulnerability is present. There may be authentication weaknesses if the application:
-
-* Permits automated attacks such as credential stuffing, where the attacker has a breached list of valid usernames and passwords. More recently this type of attack has been expanded to include hybrid password attacks credential stuffing (also known as password spray attacks), where the attacker uses variations or increments of spilled credentials to gain access, for instance trying Password1!, Password2!, Password3! and so on.
-
-* Permits brute force or other automated, scripted attacks that are not quickly blocked.
-
-* Permits default, weak, or well-known passwords, such as "Password1" or "admin" username with an "admin" password.
-
-* Allows users to create new accounts with already known-breached credentials.
-
-* Allows use of weak or ineffective credential recovery and forgot-password processes, such as "knowledge-based answers," which cannot be made safe.
-
-* Uses plain text, encrypted, or weakly hashed passwords data stores (see[ A04:2025-Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)).
-
-* Has missing or ineffective multi-factor authentication.
-
-* Allows use of weak or ineffective fallbacks if multi-factor authentication is not available. 
-
-* Exposes session identifier in the URL, a hidden field, or another insecure location that is accessible to the client.
-
-* Reuses the same session identifier after successful login.
-
-* Does not correctly invalidate user sessions or authentication tokens (mainly single sign-on (SSO) tokens) during logout or a period of inactivity.
-
-* Does not correctly assert the scope and intended audience of the provided credentials.
-
-## How to prevent. 
-
-* Where possible, implement and enforce use of multi-factor authentication to prevent automated credential stuffing, brute force, and stolen credential reuse attacks.
-
-* Where possible, encourage and enable the use of password managers, to help users make better choices.
-
-* Do not ship or deploy with any default credentials, particularly for admin users.
-
-* Implement weak password checks, such as testing new or changed passwords against the top 10,000 worst passwords list.
-
-* During new account creation and password changes validate against lists of known breached credentials (eg: using [haveibeenpwned.com](https://haveibeenpwned.com)).
-
-* Align password length, complexity, and rotation policies with [National Institute of Standards and Technology (NIST) 800-63b's guidelines in section 5.1.1](https://pages.nist.gov/800-63-3/sp800-63b.html#:~:text=5.1.1%20Memorized%20Secrets) for Memorized Secrets or other modern, evidence-based password policies.
-
-* Do not force human beings to rotate passwords unless you suspect breach. If you suspect breach, force password resets immediately. 
-
-* Ensure registration, credential recovery, and API pathways are hardened against account enumeration attacks by using the same messages for all outcomes (“Invalid username or password.”).
-
-* Limit or increasingly delay failed login attempts but be careful not to create a denial of service scenario. Log all failures and alert administrators when credential stuffing, brute force, or other attacks are detected or suspected.
-
-* Use a server-side, secure, built-in session manager that generates a new random session ID with high entropy after login. Session identifiers should not be in the URL, be securely stored in a secure cookie, and invalidated after logout, idle, and absolute timeouts. 
-
-* Ideally, use a premade, well-trusted system to handle authentication, identity, and session management. Transfer this risk whenever possible by buying and utilizing a hardened and well tested system.
-
-* Verify the intended use of provided credentials, e.g. for JWTs validate `aud`, `iss` claims and scopes
-
-
-## Example attack scenarios. 
-
-**Scenario #1:** Credential stuffing, the use of lists of known username and password combinations, is now a very common attack. More recently attackers have been found to ‘increment’ or otherwise adjust passwords, based on common human behavior. For instance, changing ‘Winter2025’ to ‘Winter2026’, or ‘ILoveMyDog6’ to ‘ILoveMyDog7’ or ‘ILoveMyDog5’. This adjusting of password attempts is called a hybrid credential stuffing attack or a password spray attack, and they can be even more effective than the traditional version. If an application does not implement defences against automated threats (brute force, scripts, or bots) or credential stuffing, the application can be used as a password oracle to determine if the credentials are valid and gain unauthorized access.
-
-**Scenario #2:** Most successful authentication attacks occur due to the continued use of passwords as the sole authentication factor. Once considered best practices, password rotation and complexity requirements encourage users to both reuse passwords and use weak passwords. Organizations are recommended to stop these practices per NIST 800-63 and to enforce use of multi-factor authentication on all important systems.
-
-**Scenario #3:** Application session timeouts aren't implemented correctly. A user uses a public computer to access an application and instead of selecting "logout," the user simply closes the browser tab and walks away. Another Example for this is, if a Single Sign on (SSO) session can not be closed by a Single Logout (SLO). That is, a single login logs you into, for example, your mail reader, your document system, and your chat system. But logging out happens only to the current system. If an attacker uses the same browser after the victim thinks they have successfully logged out, but with the user still authenticated to some of the applications, then can access the victim's account. The same issue can happen in offices and enterprises when a sensitive application has not been properly exited and a colleague has (temporary) access to the unlocked computer.
-
-## References.
-
-* [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
-
-* [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/stable-en/01-introduction/05-introduction)
-
-
-## List of Mapped CWEs
-
-* [CWE-258 Empty Password in Configuration File](https://cwe.mitre.org/data/definitions/258.html)
-
-* [CWE-259 Use of Hard-coded Password](https://cwe.mitre.org/data/definitions/259.html)
-
-* [CWE-287 Improper Authentication](https://cwe.mitre.org/data/definitions/287.html)
-
-* [CWE-288 Authentication Bypass Using an Alternate Path or Channel](https://cwe.mitre.org/data/definitions/288.html)
-
-* [CWE-289 Authentication Bypass by Alternate Name](https://cwe.mitre.org/data/definitions/289.html)
-
-* [CWE-290 Authentication Bypass by Spoofing](https://cwe.mitre.org/data/definitions/290.html)
-
-* [CWE-291 Reliance on IP Address for Authentication](https://cwe.mitre.org/data/definitions/291.html)
-
-* [CWE-293 Using Referer Field for Authentication](https://cwe.mitre.org/data/definitions/293.html)
-
-* [CWE-294 Authentication Bypass by Capture-replay](https://cwe.mitre.org/data/definitions/294.html)
-
-* [CWE-295 Improper Certificate Validation](https://cwe.mitre.org/data/definitions/295.html)
-
-* [CWE-297 Improper Validation of Certificate with Host Mismatch](https://cwe.mitre.org/data/definitions/297.html)
-
-* [CWE-298 Improper Validation of Certificate with Host Mismatch](https://cwe.mitre.org/data/definitions/298.html)
-
-* [CWE-299 Improper Validation of Certificate with Host Mismatch](https://cwe.mitre.org/data/definitions/299.html)
-
-* [CWE-300 Channel Accessible by Non-Endpoint](https://cwe.mitre.org/data/definitions/300.html)
-
-* [CWE-302 Authentication Bypass by Assumed-Immutable Data](https://cwe.mitre.org/data/definitions/302.html)
-
-* [CWE-303 Incorrect Implementation of Authentication Algorithm](https://cwe.mitre.org/data/definitions/303.html)
-
-* [CWE-304 Missing Critical Step in Authentication](https://cwe.mitre.org/data/definitions/304.html)
-
-* [CWE-305 Authentication Bypass by Primary Weakness](https://cwe.mitre.org/data/definitions/305.html)
-
-* [CWE-306 Missing Authentication for Critical Function](https://cwe.mitre.org/data/definitions/306.html)
-
-* [CWE-307 Improper Restriction of Excessive Authentication Attempts](https://cwe.mitre.org/data/definitions/307.html)
-
-* [CWE-308 Use of Single-factor Authentication](https://cwe.mitre.org/data/definitions/308.html)
-
-* [CWE-309 Use of Password System for Primary Authentication](https://cwe.mitre.org/data/definitions/309.html)
-
-* [CWE-346 Origin Validation Error](https://cwe.mitre.org/data/definitions/346.html)
-
-* [CWE-350 Reliance on Reverse DNS Resolution for a Security-Critical Action](https://cwe.mitre.org/data/definitions/350.html)
-
-* [CWE-384 Session Fixation](https://cwe.mitre.org/data/definitions/384.html)
-
-* [CWE-521 Weak Password Requirements](https://cwe.mitre.org/data/definitions/521.html)
-
-* [CWE-613 Insufficient Session Expiration](https://cwe.mitre.org/data/definitions/613.html)
-
-* [CWE-620 Unverified Password Change](https://cwe.mitre.org/data/definitions/620.html)
-
-* [CWE-640 Weak Password Recovery Mechanism for Forgotten Password](https://cwe.mitre.org/data/definitions/640.html)
-
-* [CWE-798 Use of Hard-coded Credentials](https://cwe.mitre.org/data/definitions/798.html)
-
-* [CWE-940 Improper Verification of Source of a Communication Channel](https://cwe.mitre.org/data/definitions/940.html)
-
-* [CWE-941 Incorrectly Specified Destination in a Communication Channel](https://cwe.mitre.org/data/definitions/941.html)
-
-* [CWE-1390 Weak Authentication](https://cwe.mitre.org/data/definitions/1390.html)
-
-* [CWE-1391 Use of Weak Credentials](https://cwe.mitre.org/data/definitions/1391.html)
-
-* [CWE-1392 Use of Default Credentials](https://cwe.mitre.org/data/definitions/1392.html)
-
-* [CWE-1393 Use of Default Password](https://cwe.mitre.org/data/definitions/1393.html)
+## Description
+
+Cette vulnérabilité est présente lorsqu'un attaquant parvient à tromper un système pour qu'il reconnaisse comme légitime un utilisateur invalide ou incorrect. Il peut exister des faiblesses d'authentification si l'application :
+
+* autorise les attaques automatisées telles que le credential stuffing, dans lesquelles l'attaquant dispose d'une liste de noms d'utilisateur et de mots de passe valides issus d'une compromission. Plus récemment, ce type d'attaque s'est étendu aux attaques par mot de passe hybride, ou password spraying, dans lesquelles l'attaquant utilise des variantes ou des incréments des identifiants divulgués pour obtenir un accès, par exemple en essayant `Password1!`, `Password2!`, `Password3!`, etc. ;
+* autorise les attaques par force brute ou d'autres attaques automatisées et scriptées qui ne sont pas rapidement bloquées ;
+* autorise des mots de passe par défaut, faibles ou connus, tels que « Password1 » ou le nom d'utilisateur « admin » associé au mot de passe « admin » ;
+* permet aux utilisateurs de créer de nouveaux comptes avec des identifiants déjà connus comme compromis ;
+* utilise des processus faibles ou inefficaces de récupération d'identifiants et de mots de passe oubliés, tels que des « réponses fondées sur des connaissances », qui ne peuvent pas être sécurisés ;
+* utilise des magasins de données contenant des mots de passe en clair, chiffrés ou hachés faiblement (voir [A04:2025 - Défaillances cryptographiques](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)) ;
+* ne dispose pas d'une authentification multifacteur, ou celle-ci est inefficace ;
+* autorise l'utilisation de solutions de repli faibles ou inefficaces lorsque l'authentification multifacteur n'est pas disponible ;
+* expose l'identifiant de session dans l'URL, un champ masqué ou un autre emplacement non sécurisé accessible au client ;
+* réutilise le même identifiant de session après une connexion réussie ;
+* n'invalide pas correctement les sessions utilisateur ou les jetons d'authentification (principalement les jetons d'authentification unique, ou SSO) lors de la déconnexion ou après une période d'inactivité ;
+* ne vérifie pas correctement la portée et l'audience prévue des identifiants fournis.
+
+## Comment s'en prémunir
+
+* Lorsque cela est possible, implémenter et imposer l'utilisation de l'authentification multifacteur afin de prévenir le credential stuffing automatisé, les attaques par force brute et la réutilisation d'identifiants volés.
+* Lorsque cela est possible, encourager et permettre l'utilisation de gestionnaires de mots de passe afin d'aider les utilisateurs à faire de meilleurs choix.
+* Ne pas livrer ni déployer de solution avec des identifiants par défaut, en particulier pour les utilisateurs administrateurs.
+* Implémenter des contrôles des mots de passe faibles, par exemple en comparant les mots de passe nouveaux ou modifiés à la liste des 10 000 pires mots de passe.
+* Lors de la création d'un compte et de la modification d'un mot de passe, vérifier les listes d'identifiants connus comme compromis (par exemple avec [haveibeenpwned.com](https://haveibeenpwned.com)).
+* Aligner les politiques de longueur, de complexité et de rotation des mots de passe sur les [recommandations du NIST 800-63b, section 5.1.1](https://pages.nist.gov/800-63-3/sp800-63b.html#:~:text=5.1.1%20Memorized%20Secrets) relatives aux secrets mémorisés, ou sur d'autres politiques modernes fondées sur des preuves.
+* Ne pas imposer aux personnes de changer régulièrement leur mot de passe, sauf en cas de suspicion de compromission. En cas de suspicion de compromission, imposer immédiatement une réinitialisation des mots de passe.
+* S'assurer que l'inscription, la récupération des identifiants et les chemins d'accès aux API sont protégés contre les attaques d'énumération de comptes en utilisant le même message pour tous les résultats (« Nom d'utilisateur ou mot de passe invalide. »).
+* Limiter les tentatives de connexion échouées ou augmenter progressivement leur délai, en veillant à ne pas créer de scénario de déni de service. Journaliser tous les échecs et alerter les administrateurs lorsqu'une attaque par credential stuffing, par force brute ou une autre attaque est détectée ou soupçonnée.
+* Utiliser un gestionnaire de sessions intégré, sécurisé et côté serveur, qui génère après la connexion un nouvel identifiant de session aléatoire à forte entropie. Les identifiants de session ne doivent pas figurer dans l'URL ; ils doivent être stockés de manière sécurisée dans un cookie sécurisé et invalidés après la déconnexion, l'expiration pour inactivité et l'expiration absolue.
+* Dans l'idéal, utiliser un système préfabriqué et fiable pour gérer l'authentification, l'identité et les sessions. Transférer ce risque lorsque cela est possible en achetant et en utilisant un système renforcé et bien testé.
+* Vérifier l'utilisation prévue des identifiants fournis ; par exemple, pour les JWT, valider les revendications `aud`, `iss` et les portées.
+
+## Exemples de scénarios d'attaque
+
+**Scénario n° 1 :** le credential stuffing, qui consiste à utiliser des listes de couples de noms d'utilisateur et de mots de passe connus, est désormais une attaque très courante. Plus récemment, on a constaté que les attaquants « incrémentaient » ou ajustaient autrement les mots de passe en fonction de comportements humains courants. Par exemple, ils transforment `Winter2025` en `Winter2026`, ou `ILoveMyDog6` en `ILoveMyDog7` ou `ILoveMyDog5`. Cet ajustement des tentatives de mot de passe est appelé attaque hybride par credential stuffing ou attaque par password spraying et peut être encore plus efficace que la version traditionnelle. Si une application n'implémente pas de défenses contre les menaces automatisées (force brute, scripts ou bots) ou contre le credential stuffing, elle peut servir d'oracle de mots de passe permettant de déterminer si les identifiants sont valides et d'obtenir un accès non autorisé.
+
+**Scénario n° 2 :** la plupart des attaques d'authentification réussies sont dues à l'utilisation persistante des mots de passe comme unique facteur d'authentification. Autrefois considérées comme de bonnes pratiques, la rotation des mots de passe et les exigences de complexité encouragent les utilisateurs à réutiliser leurs mots de passe et à en choisir de faibles. Il est recommandé aux organisations d'abandonner ces pratiques conformément au NIST 800-63 et d'imposer l'authentification multifacteur sur tous les systèmes importants.
+
+**Scénario n° 3 :** les délais d'expiration des sessions applicatives ne sont pas correctement implémentés. Un utilisateur accède à une application depuis un ordinateur public et, au lieu de sélectionner « se déconnecter », ferme simplement l'onglet du navigateur et s'en va. Autre exemple : une session SSO (Single Sign-On) ne peut pas être fermée par une déconnexion unique (SLO, Single Logout). Une seule connexion vous ouvre par exemple votre messagerie, votre système documentaire et votre outil de discussion, mais la déconnexion ne concerne que le système courant. Si un attaquant utilise le même navigateur après que la victime pense s'être correctement déconnectée, alors qu'elle reste authentifiée auprès de certaines applications, il peut accéder à son compte. Le même problème peut se produire dans les bureaux et les entreprises lorsqu'une application sensible n'a pas été correctement fermée et qu'un collègue dispose temporairement d'un accès à l'ordinateur déverrouillé.
+
+## Références
+
+* [Aide-mémoire OWASP sur l'authentification](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+* [Pratiques de codage sécurisé OWASP](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/stable/en/01-introduction/05-introduction)
+
+## Liste des CWE associées
+
+* [CWE-258 Mot de passe vide dans un fichier de configuration](https://cwe.mitre.org/data/definitions/258.html)
+* [CWE-259 Utilisation d'un mot de passe codé en dur](https://cwe.mitre.org/data/definitions/259.html)
+* [CWE-287 Authentification incorrecte](https://cwe.mitre.org/data/definitions/287.html)
+* [CWE-288 Contournement de l'authentification par un chemin ou canal alternatif](https://cwe.mitre.org/data/definitions/288.html)
+* [CWE-289 Contournement de l'authentification par un autre nom](https://cwe.mitre.org/data/definitions/289.html)
+* [CWE-290 Contournement de l'authentification par usurpation](https://cwe.mitre.org/data/definitions/290.html)
+* [CWE-291 Dépendance à une adresse IP pour l'authentification](https://cwe.mitre.org/data/definitions/291.html)
+* [CWE-293 Utilisation du champ Referer pour l'authentification](https://cwe.mitre.org/data/definitions/293.html)
+* [CWE-294 Contournement de l'authentification par capture-rejeu](https://cwe.mitre.org/data/definitions/294.html)
+* [CWE-295 Validation incorrecte d'un certificat](https://cwe.mitre.org/data/definitions/295.html)
+* [CWE-297 Validation incorrecte d'un certificat avec discordance d'hôte](https://cwe.mitre.org/data/definitions/297.html)
+* [CWE-298 Validation incorrecte d'un certificat avec discordance d'hôte](https://cwe.mitre.org/data/definitions/298.html)
+* [CWE-299 Validation incorrecte d'un certificat avec discordance d'hôte](https://cwe.mitre.org/data/definitions/299.html)
+* [CWE-300 Canal accessible par une entité qui n'est pas un point d'extrémité](https://cwe.mitre.org/data/definitions/300.html)
+* [CWE-302 Contournement de l'authentification par des données supposées immuables](https://cwe.mitre.org/data/definitions/302.html)
+* [CWE-303 Implémentation incorrecte d'un algorithme d'authentification](https://cwe.mitre.org/data/definitions/303.html)
+* [CWE-304 Étape critique manquante dans l'authentification](https://cwe.mitre.org/data/definitions/304.html)
+* [CWE-305 Contournement de l'authentification par une faiblesse primaire](https://cwe.mitre.org/data/definitions/305.html)
+* [CWE-306 Authentification manquante pour une fonction critique](https://cwe.mitre.org/data/definitions/306.html)
+* [CWE-307 Restriction incorrecte des tentatives d'authentification excessives](https://cwe.mitre.org/data/definitions/307.html)
+* [CWE-308 Utilisation d'une authentification à facteur unique](https://cwe.mitre.org/data/definitions/308.html)
+* [CWE-309 Utilisation d'un système de mots de passe pour l'authentification primaire](https://cwe.mitre.org/data/definitions/309.html)
+* [CWE-346 Erreur de validation de l'origine](https://cwe.mitre.org/data/definitions/346.html)
+* [CWE-350 Dépendance à la résolution DNS inverse pour une action critique pour la sécurité](https://cwe.mitre.org/data/definitions/350.html)
+* [CWE-384 Fixation de session](https://cwe.mitre.org/data/definitions/384.html)
+* [CWE-521 Exigences faibles pour les mots de passe](https://cwe.mitre.org/data/definitions/521.html)
+* [CWE-613 Expiration insuffisante de session](https://cwe.mitre.org/data/definitions/613.html)
+* [CWE-620 Changement de mot de passe non vérifié](https://cwe.mitre.org/data/definitions/620.html)
+* [CWE-640 Mécanisme faible de récupération d'un mot de passe oublié](https://cwe.mitre.org/data/definitions/640.html)
+* [CWE-798 Utilisation d'identifiants codés en dur](https://cwe.mitre.org/data/definitions/798.html)
+* [CWE-940 Vérification incorrecte de la source d'un canal de communication](https://cwe.mitre.org/data/definitions/940.html)
+* [CWE-941 Destination incorrectement spécifiée dans un canal de communication](https://cwe.mitre.org/data/definitions/941.html)
+* [CWE-1390 Authentification faible](https://cwe.mitre.org/data/definitions/1390.html)
+* [CWE-1391 Utilisation d'identifiants faibles](https://cwe.mitre.org/data/definitions/1391.html)
+* [CWE-1392 Utilisation d'identifiants par défaut](https://cwe.mitre.org/data/definitions/1392.html)
+* [CWE-1393 Utilisation d'un mot de passe par défaut](https://cwe.mitre.org/data/definitions/1393.html)
