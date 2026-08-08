@@ -1,33 +1,30 @@
-# A09:2025 Security Logging & Alerting Failures ![icon](../assets/TOP_10_Icons_Final_Security_Logging_and_Monitoring_Failures.png){: style="height:80px;width:80px" align="right"}
+# A09:2025 Défaillances de la journalisation et des alertes de sécurité ![icône](../assets/TOP_10_Icons_Final_Security_Logging_and_Monitoring_Failures.png){: style="height:80px;width:80px" align="right"}
 
+## Contexte
 
-## Background. 
+Les défaillances de la journalisation et des alertes de sécurité conservent leur 9e place. Cette catégorie change légèrement de nom afin de mettre l'accent sur la fonction d'alerte nécessaire pour déclencher une action à partir des événements de journalisation pertinents. Elle sera toujours sous-représentée dans les données et a de nouveau été élue par les participants à l'enquête communautaire pour figurer dans la liste. Cette catégorie est extrêmement difficile à tester et est peu représentée dans les données CVE/CVSS (seulement 723 CVE), mais elle peut avoir un impact considérable sur la visibilité, l'alerte et l'analyse forensique des incidents. Elle inclut notamment les problèmes de *gestion correcte de l'encodage de sortie dans les fichiers journaux (CWE-117), d'insertion de données sensibles dans les fichiers journaux (CWE-532) et de journalisation insuffisante (CWE-778)*.
 
-Security Logging & Alerting Failures retains its position at #9. This category has a slight name change to emphasize the alerting function needed to induce action on relevant logging events. This category will always be underrepresented in the data, and for the third time voted into a position in the list from the community survey participants. This category is incredibly difficult to test for, and has minimal representation in the CVE/CVSS data (only 723 CVEs); but can be very impactful for visibility and incident alerting and forensics. This category includes issues with *properly handling output encoding to log files (CWE-117), inserting sensitive data into log files (CWE-532), and insufficient logging (CWE-778).*
-
-
-## Score table.
-
+## Tableau des scores
 
 <table>
   <tr>
-   <td>CWEs Mapped 
+   <td>CWE associées
    </td>
-   <td>Max Incidence Rate
+   <td>Taux d'incidence maximal
    </td>
-   <td>Avg Incidence Rate
+   <td>Taux d'incidence moyen
    </td>
-   <td>Max Coverage
+   <td>Couverture maximale
    </td>
-   <td>Avg Coverage
+   <td>Couverture moyenne
    </td>
-   <td>Avg Weighted Exploit
+   <td>Exploitabilité moyenne pondérée
    </td>
-   <td>Avg Weighted Impact
+   <td>Impact moyen pondéré
    </td>
-   <td>Total Occurrences
+   <td>Total des occurrences
    </td>
-   <td>Total CVEs
+   <td>Total des CVE
    </td>
   </tr>
   <tr>
@@ -52,85 +49,66 @@ Security Logging & Alerting Failures retains its position at #9. This category h
   </tr>
 </table>
 
+## Description
 
+Sans journalisation ni surveillance, les attaques et les compromissions ne peuvent pas être détectées ; sans alertes, il est très difficile de réagir rapidement et efficacement lors d'un incident de sécurité. Une journalisation, une surveillance continue, une détection ou des alertes insuffisantes pour déclencher des réponses actives peuvent se manifester lorsque :
 
-## Description. 
+* les événements auditable, tels que les connexions, les échecs de connexion et les transactions de grande valeur, ne sont pas journalisés ou le sont de manière incohérente (par exemple, seuls les succès de connexion sont journalisés, et non les tentatives échouées) ;
+* les avertissements et les erreurs ne produisent aucun message de journalisation, ou produisent des messages insuffisants ou peu clairs ;
+* l'intégrité des journaux n'est pas correctement protégée contre les altérations ;
+* les journaux des applications et des API ne sont pas surveillés pour détecter les activités suspectes ;
+* les journaux sont stockés uniquement en local et ne sont pas correctement sauvegardés ;
+* les seuils d'alerte appropriés et les processus d'escalade des réponses ne sont pas en place ou ne sont pas efficaces. Les alertes ne sont pas reçues ou examinées dans un délai raisonnable ;
+* les tests d'intrusion et les analyses réalisées par des outils de test de sécurité applicative dynamiques (DAST), tels que Burp ou ZAP, ne déclenchent pas d'alertes ;
+* l'application ne peut pas détecter, faire remonter ou signaler les attaques actives en temps réel ou quasi temps réel ;
+* vous êtes exposé à une fuite d'informations sensibles en rendant les événements de journalisation et d'alerte visibles à un utilisateur ou à un attaquant (voir [A01:2025 - Contrôles d'accès défaillants](A01_2025-Broken_Access_Control.md)), ou en journalisant des informations sensibles qui ne devraient pas l'être (telles que des données personnelles ou de santé) ;
+* vous êtes exposé à des injections ou attaques contre les systèmes de journalisation ou de surveillance si les données de journalisation ne sont pas correctement encodées ;
+* l'application ne détecte pas ou gère mal les erreurs et autres conditions exceptionnelles, de sorte que le système ignore qu'une erreur s'est produite et ne peut donc pas journaliser le problème ;
+* des cas d'utilisation adéquats pour l'émission d'alertes font défaut ou sont obsolètes et ne permettent pas de reconnaître une situation particulière ;
+* trop de faux positifs rendent impossible la distinction entre les alertes importantes et les alertes secondaires. Elles sont alors reconnues trop tard, voire pas du tout, en raison de la surcharge de l'équipe du SOC ;
+* les alertes détectées ne peuvent pas être traitées correctement parce que le guide opératoire correspondant au cas d'utilisation est incomplet, obsolète ou absent.
 
-Without logging and monitoring, attacks and breaches cannot be detected, and without alerting it is very difficult to respond quickly and effectively during a security incident. Insufficient logging, continuous monitoring, detection, and alerting to initiate active responses occurs any time:
+## Comment s'en prémunir
 
+Les développeurs doivent implémenter tout ou partie des contrôles suivants, selon le risque de l'application :
 
-* Auditable events, such as logins, failed logins, and high-value transactions, are not logged or logged inconsistently (for instance, only logging successful logins, but not failed attempts).
-* Warnings and errors generate no, inadequate, or unclear log messages.
-* The integrity of logs is not properly protected from tampering.
-* Logs of applications and APIs are not monitored for suspicious activity.
-* Logs are only stored locally, and not properly backedup.
-* Appropriate alerting thresholds and response escalation processes are not in place or effective. Alerts are not received or reviewed within a reasonable amount of time.
-* Penetration testing and scans by dynamic application security testing (DAST) tools (such as Burp or ZAP) do not trigger alerts.
-* The application cannot detect, escalate, or alert for active attacks in real-time or near real-time.
-* You are vulnerable to sensitive information leakage by making logging and alerting events visible to a user or an attacker (see [A01:2025-Broken Access Control](A01_2025-Broken_Access_Control.md)), or by logging sensitive information that should not be logged (such as PII or PHI).
-* You are vulnerable to injections or attacks on the logging or monitoring systems if log data is not correctly encoded.
-* The application is missing or mishandling errors and other exceptional conditions, such that the system is unaware there was an error, and is therefore unable to log there was a problem.
-* Adequate ‘use cases’ for issuing alerts are missing or outdated to recognize a special situation.
-* Too many false positive alerts make it impossible to distinguish important alerts from unimportant ones, resulting in them being recognized too late or not at all (physical overload of the SOC team).
-* Detected alerts cannot be processed correctly because the playbook for the use case is incomplete, out of date, or missing.
+* s'assurer que tous les échecs de connexion, de contrôle d'accès et de validation des entrées côté serveur peuvent être journalisés avec suffisamment de contexte utilisateur pour identifier les comptes suspects ou malveillants et être conservés assez longtemps pour permettre une analyse forensique différée ;
+* s'assurer que chaque partie de l'application contenant un contrôle de sécurité est journalisée, que le contrôle réussisse ou échoue ;
+* s'assurer que les journaux sont générés dans un format facilement exploitable par les solutions de gestion des journaux ;
+* s'assurer que les données de journalisation sont correctement encodées afin de prévenir les injections ou attaques contre les systèmes de journalisation et de surveillance ;
+* s'assurer que toutes les transactions disposent d'une piste d'audit assortie de contrôles d'intégrité empêchant l'altération ou la suppression, par exemple au moyen de tables de base de données en ajout seulement ou d'un mécanisme équivalent ;
+* s'assurer que toutes les transactions qui déclenchent une erreur sont annulées puis recommencées. Toujours échouer de manière sécurisée, en refusant par défaut ;
+* si votre application ou ses utilisateurs ont un comportement suspect, émettre une alerte. Créer des recommandations pour vos développeurs afin qu'ils puissent programmer ce comportement, ou acheter un système qui le gère ;
+* les équipes DevSecOps et de sécurité doivent établir des cas d'utilisation efficaces de surveillance et d'alerte, accompagnés de guides opératoires, afin que les activités suspectes soient détectées et traitées rapidement par l'équipe du centre des opérations de sécurité (SOC) ;
+* ajouter des « honeytokens » comme pièges pour les attaquants dans votre application, par exemple dans la base de données, les données ou sous la forme d'une identité utilisateur réelle ou technique. Comme ils ne sont pas utilisés dans le fonctionnement normal, tout accès génère des données de journalisation qui peuvent déclencher une alerte avec presque aucun faux positif ;
+* l'analyse comportementale et l'IA peuvent constituer une technique supplémentaire facultative pour maintenir un faible taux de faux positifs dans les alertes ;
+* établir ou adopter un plan de réponse aux incidents et de reprise, tel que le NIST 800-61r2 ou une version ultérieure. Former les développeurs logiciels à reconnaître les attaques et incidents applicatifs afin qu'ils puissent les signaler.
 
+Il existe des produits commerciaux et open source de protection des applications, tels que l'OWASP ModSecurity Core Rule Set, ainsi que des logiciels open source de corrélation des journaux, comme la pile Elasticsearch, Logstash et Kibana (ELK), qui proposent des tableaux de bord personnalisés et des alertes susceptibles de vous aider à lutter contre ces problèmes. Il existe également des outils commerciaux d'observabilité qui peuvent vous aider à réagir ou à bloquer les attaques presque en temps réel.
 
-## How to prevent.
+## Exemples de scénarios d'attaque
 
-Developers should implement some or all the following controls, depending on the risk of the application:
+**Scénario n° 1 :** l'exploitant du site web d'un organisme d'assurance santé pour enfants n'a pas pu détecter une compromission en raison de l'absence de surveillance et de journalisation. Un tiers a informé l'organisme qu'un attaquant avait accédé à des milliers de dossiers médicaux sensibles concernant plus de 3,5 millions d'enfants et les avait modifiés. L'analyse post-incident a révélé que les développeurs du site web n'avaient pas corrigé d'importantes vulnérabilités. Le système n'étant ni journalisé ni surveillé, la violation de données pouvait être en cours depuis 2013, soit pendant plus de sept ans.
 
+**Scénario n° 2 :** une grande compagnie aérienne indienne a subi une violation de données portant sur plus de dix ans de données personnelles de millions de passagers, notamment des données de passeport et de cartes bancaires. La violation s'est produite chez un fournisseur tiers d'hébergement cloud, qui a informé la compagnie aérienne de l'incident après un certain temps.
 
-* Ensure all login, access control, and server-side input validation failures can be logged with sufficient user context to identify suspicious or malicious accounts and held for enough time to allow delayed forensic analysis.
-* Ensure that every part of your app that contains a security control is logged, whether it succeeds or fails.
-* Ensure that logs are generated in a format that log management solutions can easily consume.
-* Ensure log data is encoded correctly to prevent injections or attacks on the logging or monitoring systems.
-* Ensure all transactions have an audit trail with integrity controls to prevent tampering or deletion, such as append-only database tables or similar.
-* Ensure all transactions that throw an error are rolled back and started over. Always fail closed.
-* If your application or its users behave suspiciously, issue an alert. Create guidance for your developers on this topic so they can code against this or buy a system for this.
-* DevSecOps and security teams should establish effective monitoring and alerting use cases including playbooks such that suspicious activities are detected and responded to quickly by the Security Operations Center (SOC) team.
-* Add ‘honeytokens’ as traps for attackers into your application e.g. into the database, data, as real and/or technical user identity. As they are not used in normal business, any access generates logging data that can be alerted with nearly no false positives.
-* Behavior analysis and AI support could be optionally an additional technique to support low rates of false positives for alerts.
-* Establish or adopt an incident response and recovery plan, such as National Institute of Standards and Technology (NIST) 800-61r2 or later. Teach your software developers what application attacks and incidents look like, so they can report them.
+**Scénario n° 3 :** une grande compagnie aérienne européenne a subi une violation de données à déclarer au titre du RGPD. La violation aurait été causée par des vulnérabilités de sécurité d'une application de paiement exploitées par des attaquants, qui ont collecté plus de 400 000 enregistrements de paiements clients. L'autorité de protection de la vie privée a infligé une amende de 20 millions de livres à la compagnie aérienne.
 
-There are commercial and open-source application protection products such as the OWASP ModSecurity Core Rule Set, and open-source log correlation software, such as the Elasticsearch, Logstash, Kibana (ELK) stack, that feature custom dashboards and alerting that may help you combat these issues. There are also commercial observability tools that can help you respond to or block attacks in close to real-time.
+## Références
 
+* [Contrôles proactifs OWASP : C9 : implémenter la journalisation et la surveillance](https://top10proactive.owasp.org/archive/2024/the-top-10/c9-security-logging-and-monitoring/)
+* [OWASP Application Security Verification Standard : V16 Journalisation de sécurité et gestion des erreurs](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
+* [Aide-mémoire OWASP : vocabulaire de la journalisation applicative](https://cheatsheetseries.owasp.org/cheatsheets/Application_Logging_Vocabulary_Cheat_Sheet.html)
+* [Aide-mémoire OWASP : journalisation](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+* [Intégrité des données : reprise après un rançongiciel et autres événements destructeurs](https://csrc.nist.gov/publications/detail/sp/1800-11/final)
+* [Intégrité des données : identifier et protéger les actifs contre les rançongiciels et autres événements destructeurs](https://csrc.nist.gov/publications/detail/sp/1800-25/final)
+* [Intégrité des données : détecter les rançongiciels et autres événements destructeurs et y répondre](https://csrc.nist.gov/publications/detail/sp/1800-26/final)
+* [Exemple concret de telles défaillances lors de la compromission de Snowflake](https://www.huntress.com/threat-library/data-breach/snowflake-data-breach)
 
-## Example attack scenarios.
+## Liste des CWE associées
 
-**Scenario #1:** A children's health plan provider's website operator couldn't detect a breach due to a lack of monitoring and logging. An external party informed the health plan provider that an attacker had accessed and modified thousands of sensitive health records of more than 3.5 million children. A post-incident review found that the website developers had not addressed significant vulnerabilities. As there was no logging or monitoring of the system, the data breach could have been in progress since 2013, a period of more than seven years.
-
-**Scenario #2:** A major Indian airline had a data breach involving more than ten years' worth of personal data of millions of passengers, including passport and credit card data. The data breach occurred at a third-party cloud hosting provider, who notified the airline of the breach after some time.
-
-**Scenario #3:** A major European airline suffered a GDPR reportable breach. The breach was reportedly caused by payment application security vulnerabilities exploited by attackers, who harvested more than 400,000 customer payment records. The airline was fined 20 million pounds as a result by the privacy regulator.
-
-
-## References.
-
--   [OWASP Proactive Controls: C9: Implement Logging and Monitoring](https://top10proactive.owasp.org/archive/2024/the-top-10/c9-security-logging-and-monitoring/)
-
--   [OWASP Application Security Verification Standard: V16 Security Logging and Error Handling](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
-
--   [OWASP Cheat Sheet: Application Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Application_Logging_Vocabulary_Cheat_Sheet.html)
-
--   [OWASP Cheat Sheet: Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
-
--   [Data Integrity: Recovering from Ransomware and Other Destructive Events](https://csrc.nist.gov/publications/detail/sp/1800-11/final)
-
--   [Data Integrity: Identifying and Protecting Assets Against Ransomware and Other Destructive Events](https://csrc.nist.gov/publications/detail/sp/1800-25/final)
-
--   [Data Integrity: Detecting and Responding to Ransomware and Other Destructive Events](https://csrc.nist.gov/publications/detail/sp/1800-26/final)
-
--   [Real world example of such failures in Snowflake Breach](https://www.huntress.com/threat-library/data-breach/snowflake-data-breach)
-
-
-## List of Mapped CWEs
-
-* [CWE-117 Improper Output Neutralization for Logs](https://cwe.mitre.org/data/definitions/117.html)
-
-* [CWE-221 Information Loss of Omission](https://cwe.mitre.org/data/definitions/221.html)
-
-* [CWE-223 Omission of Security-relevant Information](https://cwe.mitre.org/data/definitions/223.html)
-
-* [CWE-532 Insertion of Sensitive Information into Log File](https://cwe.mitre.org/data/definitions/532.html)
-
-* [CWE-778 Insufficient Logging](https://cwe.mitre.org/data/definitions/778.html)
+* [CWE-117 Neutralisation incorrecte de la sortie pour les journaux](https://cwe.mitre.org/data/definitions/117.html)
+* [CWE-221 Perte d'informations par omission](https://cwe.mitre.org/data/definitions/221.html)
+* [CWE-223 Omission d'informations pertinentes pour la sécurité](https://cwe.mitre.org/data/definitions/223.html)
+* [CWE-532 Insertion d'informations sensibles dans un fichier journal](https://cwe.mitre.org/data/definitions/532.html)
+* [CWE-778 Journalisation insuffisante](https://cwe.mitre.org/data/definitions/778.html)
