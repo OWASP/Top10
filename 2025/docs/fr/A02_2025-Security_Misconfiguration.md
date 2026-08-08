@@ -1,33 +1,30 @@
-# A02:2025 Security Misconfiguration ![icon](../assets/TOP_10_Icons_Final_Security_Misconfiguration.png){: style="height:80px;width:80px" align="right"}
+# A02:2025 Mauvaise configuration de sécurité ![icône](../assets/TOP_10_Icons_Final_Security_Misconfiguration.png){: style="height:80px;width:80px" align="right"}
 
+## Contexte
 
-## Background. 
+Passant de la 5e place dans l'édition précédente à la 2e, 100 % des applications testées présentaient une forme quelconque de mauvaise configuration, avec un taux d'incidence moyen de 3,00 % et plus de 719 000 occurrences d'une énumération des faiblesses courantes (CWE) dans cette catégorie de risque. Alors que les logiciels deviennent de plus en plus configurables, il n'est pas surprenant de voir cette catégorie progresser. Parmi les CWE notables figurent *CWE-16 : Configuration* et *CWE-611 : Restriction incorrecte d'une référence à une entité externe XML (XXE)*.
 
-Moving up from #5 in the previous edition, 100% of the applications tested were found to have some form of misconfiguration, with an average incidence rate of 3.00%, and over 719k occurrences of a Common Weakness Enumeration (CWE) in this risk category. With more shifts into highly configurable software, it's not surprising to see this category moving up. Notable CWEs included are *CWE-16 Configuration* and *CWE-611 Improper Restriction of XML External Entity Reference (XXE)*.
-
-
-## Score table.
-
+## Tableau des scores
 
 <table>
   <tr>
-   <td>CWEs Mapped 
+   <td>CWE associées
    </td>
-   <td>Max Incidence Rate
+   <td>Taux d'incidence maximal
    </td>
-   <td>Avg Incidence Rate
+   <td>Taux d'incidence moyen
    </td>
-   <td>Max Coverage
+   <td>Couverture maximale
    </td>
-   <td>Avg Coverage
+   <td>Couverture moyenne
    </td>
-   <td>Avg Weighted Exploit
+   <td>Exploitabilité moyenne pondérée
    </td>
-   <td>Avg Weighted Impact
+   <td>Impact moyen pondéré
    </td>
-   <td>Total Occurrences
+   <td>Total des occurrences
    </td>
-   <td>Total CVEs
+   <td>Total des CVE
    </td>
   </tr>
   <tr>
@@ -52,96 +49,72 @@ Moving up from #5 in the previous edition, 100% of the applications tested were 
   </tr>
 </table>
 
+## Description
 
+Une mauvaise configuration de sécurité signifie qu'un système, une application ou un service cloud est configuré incorrectement du point de vue de la sécurité, ce qui crée des vulnérabilités.
 
-## Description. 
+L'application peut être vulnérable si :
 
-Security misconfiguration is when a system, application, or cloud service is set up incorrectly from a security perspective, creating vulnerabilities.
+* le renforcement de sécurité approprié fait défaut sur une partie quelconque de la pile applicative, ou si les permissions des services cloud sont mal configurées ;
+* des fonctionnalités inutiles sont activées ou installées (par exemple des ports, services, pages, comptes, frameworks de test ou privilèges inutiles) ;
+* les comptes par défaut et leurs mots de passe sont toujours activés et inchangés ;
+* il n'existe pas de configuration centralisée pour intercepter les messages d'erreur excessifs. La gestion des erreurs révèle alors des traces de pile ou des messages trop informatifs aux utilisateurs ;
+* pour les systèmes mis à niveau, les dernières fonctionnalités de sécurité sont désactivées ou ne sont pas configurées de manière sécurisée ;
+* la compatibilité ascendante est privilégiée à l'excès, ce qui conduit à une configuration non sécurisée ;
+* les paramètres de sécurité des serveurs d'applications, frameworks applicatifs (par exemple Struts, Spring, ASP.NET), bibliothèques, bases de données, etc. ne sont pas définis sur des valeurs sécurisées ;
+* le serveur n'envoie pas d'en-têtes ou de directives de sécurité, ou ceux-ci ne sont pas définis sur des valeurs sécurisées.
 
-The application might be vulnerable if:
+Sans processus concerté et reproductible de renforcement de la configuration de sécurité des applications, les systèmes sont davantage exposés aux risques.
 
+## Comment s'en prémunir
 
+Des processus d'installation sécurisés doivent être mis en place, notamment :
 
-* It is missing appropriate security hardening across any part of the application stack or improperly configured permissions on cloud services.
-* Unnecessary features are enabled or installed (e.g., unnecessary ports, services, pages, accounts, testing frameworks, or privileges).
-* Default accounts and their passwords are still enabled and unchanged.
-* A lack of central configuration for intercepting excessive error messages. Error handling reveals stack traces or other overly informative error messages to users.
-* For upgraded systems, the latest security features are disabled or not configured securely.
-* Excessive prioritization of backward compatibility leading to insecure configuration.
-* The security settings in the application servers, application frameworks (e.g., Struts, Spring, ASP.NET), libraries, databases, etc., are not set to secure values.
-* The server does not send security headers or directives, or they are not set to secure values.
+* un processus de renforcement reproductible permettant de déployer rapidement et facilement un autre environnement correctement verrouillé. Les environnements de développement, d'assurance qualité et de production doivent tous être configurés de manière identique, avec des identifiants différents dans chaque environnement. Ce processus doit être automatisé afin de réduire l'effort nécessaire à la mise en place d'un nouvel environnement sécurisé ;
+* une plateforme minimale sans fonctionnalité, composant, documentation ou exemple inutile. Supprimer ou ne pas installer les fonctionnalités et frameworks inutilisés ;
+* une tâche de revue et de mise à jour des configurations liées à toutes les notes, mises à jour et correctifs de sécurité dans le cadre du processus de gestion des correctifs (voir [A03 :2025 - Défaillances de la chaîne d'approvisionnement logicielle](A03_2025-Software_Supply_Chain_Failures.md)). Vérifier les permissions du stockage cloud (par exemple celles d'un compartiment S3) ;
+* une architecture applicative segmentée assurant une séparation efficace et sécurisée entre les composants ou les locataires, au moyen de la segmentation, de la conteneurisation ou de groupes de sécurité cloud (ACL) ;
+* l'envoi de directives de sécurité aux clients, par exemple des en-têtes de sécurité ;
+* un processus automatisé permettant de vérifier l'efficacité des configurations et des paramètres dans tous les environnements ;
+* l'ajout proactif d'une configuration centralisée pour intercepter les messages d'erreur excessifs en secours ;
+* si ces vérifications ne sont pas automatisées, une vérification manuelle au moins annuelle ;
+* l'utilisation de la fédération d'identité, d'identifiants à courte durée de vie ou de mécanismes d'accès fondés sur les rôles fournis par la plateforme sous-jacente, plutôt que l'intégration de clés statiques ou de secrets dans le code, les fichiers de configuration ou les pipelines.
 
-Without a concerted, repeatable application security configuration hardening process, systems are at a higher risk.
+## Exemples de scénarios d'attaque
 
+**Scénario n° 1 :** le serveur d'application contient des applications d'exemple qui n'ont pas été supprimées du serveur de production. Ces applications d'exemple présentent des failles de sécurité connues que les attaquants utilisent pour compromettre le serveur. Supposons que l'une de ces applications soit la console d'administration et que les comptes par défaut n'aient pas été modifiés. L'attaquant se connecte alors avec le mot de passe par défaut et prend le contrôle du serveur.
 
-## How to prevent. 
+**Scénario n° 2 :** l'énumération des répertoires n'est pas désactivée sur le serveur. Un attaquant découvre qu'il peut simplement lister les répertoires. Il trouve et télécharge les classes Java compilées, qu'il décompile et rétro-ingénierie afin d'en examiner le code. Il découvre ensuite une grave faille de contrôle d'accès dans l'application.
 
-Secure installation processes should be implemented, including:
+**Scénario n° 3 :** la configuration du serveur d'application autorise le renvoi aux utilisateurs de messages d'erreur détaillés, tels que des traces de pile. Cela peut exposer des informations sensibles ou des faiblesses sous-jacentes, par exemple des versions de composants connues pour être vulnérables.
 
+**Scénario n° 4 :** un fournisseur de services cloud (CSP) définit par défaut des permissions de partage ouvertes à Internet. Les données sensibles stockées dans le cloud peuvent ainsi être consultées.
 
+## Références
 
-* A repeatable hardening process enabling the fast and easy deployment of another environment that is appropriately locked down. Development, QA, and production environments should all be configured identically, with different credentials used in each environment. This process should be automated to minimize the effort required to set up a new secure environment.
-* A minimal platform without any unnecessary features, components, documentation, or samples. Remove or do not install unused features and frameworks.
-* A task to review and update the configurations appropriate to all security notes, updates, and patches as part of the patch management process (see [A03 Software Supply Chain Failures](A03_2025-Software_Supply_Chain_Failures.md)). Review cloud storage permissions (e.g., S3 bucket permissions).
-* A segmented application architecture provides effective and secure separation between components or tenants, with segmentation, containerization, or cloud security groups (ACLs).
-* Sending security directives to clients, e.g., Security Headers.
-* An automated process to verify the effectiveness of the configurations and settings in all environments.
-* Proactively add a central configuration to intercept excessive error messages as a backup.
-* If these verifications are not automated, they should be manually verified annually at a minimum.
-* Use identity federation, short-lived credentials, or role-based access mechanisms provided by the underlying platform instead of embedding static keys or secrets in code, configuration files, or pipelines.
+* [Guide de test OWASP : gestion de la configuration](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README)
+* [Guide de test OWASP : tests des codes d'erreur](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/01-Testing_For_Improper_Error_Handling)
+* [Application Security Verification Standard V13 : configuration](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x22-V13-Configuration.md)
+* [Guide NIST sur le renforcement général des serveurs](https://csrc.nist.gov/publications/detail/sp/800-123/final)
+* [Guides et référentiels de configuration de sécurité CIS](https://www.cisecurity.org/cis-benchmarks/)
+* [Découverte et énumération des compartiments Amazon S3](https://blog.websecurify.com/2017/10/aws-s3-bucket-discovery.html)
+* ScienceDirect : mauvaise configuration de sécurité
 
+## Liste des CWE associées
 
-## Example attack scenarios. 
-
-**Scenario #1:** The application server comes with sample applications not removed from the production server. These sample applications have known security flaws that attackers use to compromise the server. Suppose one of these applications is the admin console, and default accounts weren't changed. In that case, the attacker logs in with the default password and takes over.
-
-**Scenario #2:** Directory listing is not disabled on the server. An attacker discovers they can simply list directories. The attacker finds and downloads the compiled Java classes, which they decompile and reverse engineer to view the code. The attacker then finds a severe access control flaw in the application.
-
-**Scenario #3:** The application server's configuration allows detailed error messages, such as stack traces to be returned to users. This potentially exposes sensitive information or underlying flaws, such as component versions that are known to be vulnerable.
-
-**Scenario #4:** A cloud service provider (CSP) defaults to having sharing permissions open to the Internet. This allows sensitive data stored within cloud storage to be accessed.
-
-
-## References.
-
-* [OWASP Testing Guide: Configuration Management](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README)
-* [OWASP Testing Guide: Testing for Error Codes](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/01-Testing_For_Improper_Error_Handling)
-* [Application Security Verification Standard V13 Configuration](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x22-V13-Configuration.md)
-* [NIST Guide to General Server Hardening](https://csrc.nist.gov/publications/detail/sp/800-123/final)
-* [CIS Security Configuration Guides/Benchmarks](https://www.cisecurity.org/cis-benchmarks/)
-* [Amazon S3 Bucket Discovery and Enumeration](https://blog.websecurify.com/2017/10/aws-s3-bucket-discovery.html)
-* ScienceDirect: Security Misconfiguration
-
-## List of Mapped CWEs
-
-* [CWE-5 J2EE Misconfiguration: Data Transmission Without Encryption](https://cwe.mitre.org/data/definitions/5.html)
-
-* [CWE-11 ASP.NET Misconfiguration: Creating Debug Binary](https://cwe.mitre.org/data/definitions/11.html)
-
-* [CWE-13 ASP.NET Misconfiguration: Password in Configuration File](https://cwe.mitre.org/data/definitions/13.html)
-
-* [CWE-15 External Control of System or Configuration Setting](https://cwe.mitre.org/data/definitions/15.html)
-
+* [CWE-5 Mauvaise configuration J2EE : transmission de données sans chiffrement](https://cwe.mitre.org/data/definitions/5.html)
+* [CWE-11 Mauvaise configuration ASP.NET : création d'un binaire de débogage](https://cwe.mitre.org/data/definitions/11.html)
+* [CWE-13 Mauvaise configuration ASP.NET : mot de passe dans un fichier de configuration](https://cwe.mitre.org/data/definitions/13.html)
+* [CWE-15 Contrôle externe d'un paramètre système ou de configuration](https://cwe.mitre.org/data/definitions/15.html)
 * [CWE-16 Configuration](https://cwe.mitre.org/data/definitions/16.html)
-
-* [CWE-260 Password in Configuration File](https://cwe.mitre.org/data/definitions/260.html)
-
-* [CWE-315 Cleartext Storage of Sensitive Information in a Cookie](https://cwe.mitre.org/data/definitions/315.html)
-
-* [CWE-489 Active Debug Code](https://cwe.mitre.org/data/definitions/489.html)
-
-* [CWE-526 Exposure of Sensitive Information Through Environmental Variables](https://cwe.mitre.org/data/definitions/526.html)
-
-* [CWE-547 Use of Hard-coded, Security-relevant Constants](https://cwe.mitre.org/data/definitions/547.html)
-
-* [CWE-611 Improper Restriction of XML External Entity Reference](https://cwe.mitre.org/data/definitions/611.html)
-
-* [CWE-614 Sensitive Cookie in HTTPS Session Without 'Secure' Attribute](https://cwe.mitre.org/data/definitions/614.html)
-
-* [CWE-776 Improper Restriction of Recursive Entity References in DTDs ('XML Entity Expansion')](https://cwe.mitre.org/data/definitions/776.html)
-
-* [CWE-942 Permissive Cross-domain Policy with Untrusted Domains](https://cwe.mitre.org/data/definitions/942.html)
-
-* [CWE-1004 Sensitive Cookie Without 'HttpOnly' Flag](https://cwe.mitre.org/data/definitions/1004.html)
-
-* [CWE-1174 ASP.NET Misconfiguration: Improper Model Validation](https://cwe.mitre.org/data/definitions/1174.html)
+* [CWE-260 Mot de passe dans un fichier de configuration](https://cwe.mitre.org/data/definitions/260.html)
+* [CWE-315 Stockage en clair d'informations sensibles dans un cookie](https://cwe.mitre.org/data/definitions/315.html)
+* [CWE-489 Code actif de débogage](https://cwe.mitre.org/data/definitions/489.html)
+* [CWE-526 Exposition d'informations sensibles par des variables d'environnement](https://cwe.mitre.org/data/definitions/526.html)
+* [CWE-547 Utilisation de constantes codées en dur et pertinentes pour la sécurité](https://cwe.mitre.org/data/definitions/547.html)
+* [CWE-611 Restriction incorrecte d'une référence à une entité externe XML](https://cwe.mitre.org/data/definitions/611.html)
+* [CWE-614 Cookie sensible dans une session HTTPS sans attribut « Secure »](https://cwe.mitre.org/data/definitions/614.html)
+* [CWE-776 Restriction incorrecte des références récursives d'entités dans les DTD (« expansion d'entité XML »)](https://cwe.mitre.org/data/definitions/776.html)
+* [CWE-942 Politique inter-domaines permissive avec des domaines non fiables](https://cwe.mitre.org/data/definitions/942.html)
+* [CWE-1004 Cookie sensible sans indicateur « HttpOnly »](https://cwe.mitre.org/data/definitions/1004.html)
+* [CWE-1174 Mauvaise configuration ASP.NET : validation incorrecte du modèle](https://cwe.mitre.org/data/definitions/1174.html)
