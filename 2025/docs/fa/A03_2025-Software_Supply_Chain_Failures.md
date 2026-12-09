@@ -50,6 +50,7 @@
 - [CWE-1035](https://cwe.mitre.org/data/definitions/1035.html) Using Components with Known Vulnerabilities  
 - [CWE-1104](https://cwe.mitre.org/data/definitions/1104.html) Use of a Third-Party Component Without Maintainers  
 - [CWE-1329](https://cwe.mitre.org/data/definitions/1329.html) Dependence on Component with No Update Capability  
+- [CWE-1357](https://cwe.mitre.org/data/definitions/1357.html) Reliance on Insufficiently Trustworthy Component  
 - [CWE-1395](https://cwe.mitre.org/data/definitions/1395.html) Dependence on Vulnerable Third-Party Component  
 
 ### منابع
