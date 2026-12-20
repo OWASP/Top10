@@ -96,9 +96,11 @@ If possible, your entire organization should handle exceptional conditions in th
 
 **Scenario #1:** Resource exhaustion via mishandling of exceptional conditions (Denial of Service) could be caused if the application catches exceptions when files are uploaded, but doesn’t properly release resources after. Each new exception leaves resources locked or otherwise unavailable, until all resources are used up.
 
-**Scenario #2:** Sensitive data exposure via improper handling or database errors that reveals the full system error to the user. The attacker continues to force errors in order to use the sensitive system information to create a better SQL injection attack. The sensitive data in the user error messages are reconnaissance.
+**Scenario #2:** Sensitive data exposure via improper handling of database errors can reveal internal system details to users. For example, a reproducible test against the intentionally vulnerable OWASP Juice Shop training application demonstrated that an unhandled database error could expose a stack trace containing internal file paths, framework and database details, and line numbers. An attacker could use this information for reconnaissance and to refine a separate SQL injection attack. See the [test finding on verbose error disclosure](https://github.com/ScottColeSW/Flatline-Ledger/blob/main/items/pt21-verbose-error-disclosure/README.md).
 
 **Scenario #3:** State corruption in financial transactions could be caused by an attacker interrupting a multi-step transaction via network disruptions. Imagine the transaction order was: debit user account, credit destination account, log transaction. If the system doesn’t properly roll back the entire transaction (fail closed) when there is an error part way through, the attacker could potentially drain the user’s account, or possibly a race condition that allows the attacker to send money to the destination multiple times.
+
+**Scenario #4:** An uncaught exception can terminate an application process and make a service unavailable. In a reproducible test against the intentionally vulnerable OWASP Juice Shop training application, an insufficient-funds checkout triggered an exception during competing response-handling paths. The uncaught exception caused the Node.js process to terminate. This illustrates how an exceptional condition that is not safely handled can affect service availability. See the [test finding on the checkout process crash](https://github.com/ScottColeSW/Flatline-Ledger/blob/main/items/pt31-wallet-checkout-crash/README.md).
 
 
 ## References.
