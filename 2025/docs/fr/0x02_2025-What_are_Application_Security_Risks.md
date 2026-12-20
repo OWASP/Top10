@@ -1,113 +1,100 @@
-# What are Application Security Risks?
-Attackers can potentially use many different paths through your application to do harm to your business or organization. Each of these ways poses a potential risk that needs to be investigated.
+# Quels sont les risques liés à la sécurité des applications ?
 
-![Calculation diagram](../assets/2025-algorithm-diagram.png)
+Les attaquants peuvent emprunter de nombreux chemins différents dans votre application pour nuire à votre activité ou à votre organisation. Chacun de ces chemins constitue un risque potentiel qui doit être étudié.
+
+![Schéma du calcul](../assets/2025-algorithm-diagram.png)
 
 <table>
   <tr>
    <td>
-    <strong>Threat Agents</strong>
+    <strong>Acteurs de la menace</strong>
    </td>
    <td>
-    <strong>Attack \
-Vectors</strong>
+    <strong>Vecteurs<br> d'attaque</strong>
    </td>
    <td>
-    <strong>Exploitability</strong>
+    <strong>Exploitabilité</strong>
    </td>
    <td>
-    <strong>Likelihood of Missing Security</strong>
-<p style="text-align: center">
-
-    <strong>Controls</strong>
+    <strong>Probabilité d'absence de<br> contrôles de sécurité</strong>
    </td>
    <td>
-    <strong>Technical</strong>
-<p style="text-align: center">
-
-    <strong>Impacts</strong>
+    <strong>Impacts<br> techniques</strong>
    </td>
    <td>
-    <strong>Business</strong>
-<p style="text-align: center">
-
-    <strong>Impacts</strong>
+    <strong>Impacts<br> métier</strong>
    </td>
   </tr>
   <tr>
    <td>
-    <strong>By environment, \
-dynamic by situation picture</strong>
+    <strong>Selon l'environnement,<br> dynamique selon la situation</strong>
    </td>
    <td>
-    <strong>By Application  exposure (by environment</strong>
+    <strong>Selon l'exposition de<br> l'application (par environnement)</strong>
    </td>
    <td>
-    <strong>Avg Weighted Exploit</strong>
+    <strong>Exploitabilité moyenne<br> pondérée</strong>
    </td>
    <td>
-    <strong>Missing Controls \
-by average Incidence rate \
-Weighed by coverage</strong>
+    <strong>Contrôles manquants<br> selon le taux d'incidence moyen,<br> pondéré par la couverture</strong>
    </td>
    <td>
-    <strong>Avg Weighted Impact</strong>
+    <strong>Impact moyen pondéré</strong>
    </td>
    <td>
-    <strong>By Business</strong>
+    <strong>Selon le métier</strong>
    </td>
   </tr>
 </table>
 
+Dans notre évaluation du risque, nous avons pris en compte les paramètres universels que sont l'exploitabilité, la probabilité moyenne d'absence de contrôles de sécurité pour une faiblesse et ses impacts techniques.
 
-In our Risk Rating we have taken into account the universal parameters of exploitability, average likelihood of missing security controls for a weakness and its technical impacts. 
+Chaque organisation est unique, tout comme les acteurs de la menace qui la ciblent, leurs objectifs et l'impact d'une compromission. Si une organisation d'intérêt public utilise un système de gestion de contenu (CMS) pour diffuser des informations publiques, tandis qu'un système de santé utilise exactement le même CMS pour des dossiers médicaux sensibles, les acteurs de la menace et les impacts métier peuvent être très différents pour un même logiciel. Il est essentiel de comprendre le risque pour votre organisation en fonction de l'exposition de l'application, des acteurs de la menace pertinents selon la situation (attaques ciblées ou non ciblées, activité et localisation) et des impacts métier propres à l'organisation.
 
-Each organization is unique, and so are the threat actors for that organization, their goals, and the impact of any breach. If a public interest organization uses a content management system (CMS) for public information and a health system uses that same exact CMS for sensitive health records, the threat actors and business impacts can be very different for the same software. It is critical to understand the risk to your organization based on the exposure of the application, the applicable threat agents by situation picture (for targeted and undirected attacks by business and location) and the individual business impacts. 
+## Utilisation des données pour sélectionner et classer les catégories
 
+En 2017, nous avons sélectionné les catégories selon le taux d'incidence pour déterminer la probabilité, puis nous les avons classées à la suite de discussions de l'équipe fondées sur plusieurs décennies d'expérience en matière d'exploitabilité, de détectabilité (également une probabilité) et d'impact technique. En 2021, nous avons utilisé les données d'exploitabilité et d'impact (technique) issues des scores CVSSv2 et CVSSv3 de la National Vulnerability Database (NVD). Pour 2025, nous avons poursuivi la même méthodologie que celle créée en 2021.
 
-## How the data is used for selecting categories and ranking them
+Nous avons téléchargé OWASP Dependency-Check et extrait les scores CVSS d'exploitabilité et d'impact, regroupés par CWE correspondante. Cela a nécessité beaucoup de recherches et d'efforts : tous les CVE disposent de scores CVSSv2, mais cette version comporte des défauts que CVSSv3 est censée corriger. Après une certaine date, tous les CVE se voient également attribuer un score CVSSv3. En outre, les plages de scores et les formules ont été mises à jour entre CVSSv2 et CVSSv3.
 
-In 2017, we selected categories by incidence rate to determine likelihood, then ranked them by team discussion based on decades of experience for Exploitability, Detectability (also likelihood), and Technical Impact. For 2021, we used data for Exploitability and (Technical) Impact from the CVSSv2 and CVSSv3 scores in the National Vulnerability Database (NVD). For 2025, we continued the same methodology that we created in 2021.
+Dans CVSSv2, l'exploitabilité et l'impact (technique) pouvaient tous deux atteindre 10,0, mais la formule les ramenait à 60 % pour l'exploitabilité et à 40 % pour l'impact. Dans CVSSv3, le maximum théorique était limité à 6,0 pour l'exploitabilité et à 4,0 pour l'impact. Une fois la pondération prise en compte, le score d'impact a augmenté en moyenne de près d'un point et demi dans CVSSv3, tandis que l'exploitabilité a diminué en moyenne de près d'un demi-point lors de notre analyse du Top 10 2021.
 
-We downloaded OWASP Dependency Check and extracted the CVSS Exploit, and Impact scores grouped by related CWEs. It took a fair bit of research and effort as all the CVEs have CVSSv2 scores, but there are flaws in CVSSv2 that CVSSv3 should address. After a certain point in time, all CVEs are assigned a CVSSv3 score as well. Additionally, the scoring ranges and formulas were updated between CVSSv2 and CVSSv3. 
+Il existe environ 175 000 enregistrements de CVE associés à des CWE dans la National Vulnerability Database (NVD), extraits d'OWASP Dependency-Check, contre 125 000 en 2021. De plus, 643 CWE uniques sont associées à des CVE, contre 241 en 2021. Parmi les quelque 220 000 CVE extraits, 160 000 possédaient des scores CVSS v2, 156 000 des scores CVSS v3 et 6 000 des scores CVSS v4. De nombreux CVE possèdent plusieurs scores, ce qui explique que leur total dépasse 220 000.
 
-In CVSSv2, both Exploit and (Technical) Impact could be up to 10.0, but the formula would knock them down to 60% for Exploit and 40% for Impact. In CVSSv3, the theoretical max was limited to 6.0 for Exploit and 4.0 for Impact. With the weighting considered, the Impact scoring shifted higher, almost a point and a half on average in CVSSv3, and exploitability moved nearly half a point lower on average when we conducted analysis for the 2021 Top Ten.
+Pour le Top 10 2025, nous avons calculé les scores moyens d'exploitabilité et d'impact de la manière suivante. Nous avons regroupé par CWE tous les CVE disposant de scores CVSS et pondéré les scores d'exploitabilité et d'impact selon le pourcentage de la population disposant de CVSSv3, ainsi que selon la population restante disposant de scores CVSSv2, afin d'obtenir une moyenne globale. Nous avons associé ces moyennes aux CWE du jeu de données pour les utiliser comme scores d'exploitabilité et d'impact (technique) dans l'autre moitié de l'équation du risque.
 
-There are approximately 175k records (up from 125k in 2021) of CVEs mapped to CWEs in the National Vulnerability Database (NVD), extracted from OWASP Dependency Check. Additionally, there are 643 unique CWEs mapped to CVEs (up from 241 in 2021). Within the nearly 220k CVEs that were extracted, 160k had CVSS v2 scores, 156k had CVSS v3 scores, and 6k had CVSS v4 scores. Many CVEs have multiple scores, which is why they total more than 220k.
+Pourquoi ne pas utiliser CVSS v4.0, pourriez-vous demander ? Parce que l'algorithme de notation a été fondamentalement modifié et ne fournit plus aussi facilement les scores d'*exploitabilité* ou d'*impact* que CVSSv2 et CVSSv3. Nous tenterons de trouver un moyen d'utiliser la notation CVSS v4.0 dans les prochaines versions du Top 10, mais nous n'avons pas pu déterminer une méthode à temps pour l'édition 2025.
 
-For the Top Ten 2025, we calculated average exploit and impact scores in the following manner. We grouped all the CVEs with CVSS scores by CWE and weighted both exploit and impact scores by the percentage of the population that had CVSSv3, as well as the remaining population with CVSSv2 scores, to get an overall average. We mapped these averages to the CWEs in the dataset to use as Exploit and (Technical) Impact scoring for the other half of the risk equation.
+Pour le taux d'incidence, nous avons calculé le pourcentage d'applications vulnérables à chaque CWE parmi la population testée par une organisation pendant une période donnée. Rappelons que nous n'utilisons pas la fréquence (c'est-à-dire le nombre de fois où un problème apparaît dans une application) : nous nous intéressons au pourcentage d'applications de la population dans lesquelles chaque CWE a été détectée.
 
-Why not use CVSS v4.0, you may ask? That’s because the scoring algorithm was fundamentally changed, and it no longer easily provides the *Exploit* or *Impact* scores as CVSSv2 and CVSSv3 do. We will attempt to figure out a way to use CVSS v4.0 scoring for future versions of the Top Ten, but we were unable to determine a timely way to do so for the 2025 edition.
+Pour la couverture, nous considérons le pourcentage d'applications testées par l'ensemble des organisations pour une CWE donnée. Plus la couverture calculée est élevée, plus il est probable que le taux d'incidence soit exact, puisque la taille de l'échantillon est plus représentative de la population.
 
-For the incidence rate, we calculated the percentage of applications vulnerable to each CWE from the population tested by an org for a period of time. As a reminder, we are not using frequency (or how many times an issue appears in an application), we are interested in what percentage of the population of applications were found to have each CWE. 
+La formule utilisée pour cette édition est similaire à celle de 2021, avec quelques changements de pondération :
 
-For coverage we look at the percentage of applications tested by all organizations for a given CWE. The higher the calculated coverage, the stronger the assurance that the incidence rate is accurate as the sample size is more representative of the population.
+`(Taux d'incidence maximal % * 1000) + (Couverture maximale % * 100) + (Exploitabilité moyenne * 10) + (Impact moyen * 20) + (Total des occurrences / 10000) = Score de risque`
 
-The formula that we used for this iteration is similar to 2021, with some weighting changes:
-(Max Incidence Rate % * 1000) + (Max Coverage % * 100) + (Avg Exploit * 10) + (Avg Impact * 20) + (Sum Occurrences / 10000) = Risk Score
+Les scores calculés allaient de 621,60 pour la catégorie Contrôles d'accès défaillants à 271,08 pour Erreurs de gestion de la mémoire.
 
-The calculated scores ranged from 621.60 for the category of Broken Access Control to 271.08 for Memory Management Errors.
+Ce système n'est pas parfait, mais il est utile pour classer les catégories de risques.
 
-This is not a perfect system, but it is valuable for ranking risk categories.
+Un autre défi croissant tient à la définition d'une « application ». À mesure que le secteur adopte des architectures différentes, composées de microservices et d'autres implémentations plus petites qu'une application traditionnelle, les calculs deviennent plus difficiles. Par exemple, si une organisation teste des dépôts de code, qu'entend-elle par application ? Comme avec l'évolution de CVSSv4, la prochaine édition du Top 10 devra peut-être ajuster l'analyse et la notation pour tenir compte d'un secteur en constante évolution.
 
-One additional challenge that is growing is the definition of an "application". As the industry shifts to different architectures that consist of micro-services and other implementations that are smaller than a traditional application, calculations are more difficult. For instance, if an organization is testing code repositories, what does it consider an application? Similar to the growth of CVSSv4, the next edition of the Top Ten may need to adjust the analysis and scoring to account for a constantly changing industry.
+## Facteurs liés aux données
 
-## Data Factors
+Des facteurs liés aux données sont indiqués pour chacune des catégories du Top 10. Voici leur signification :
 
-There are data factors that are listed for each of the Top Ten Categories, here is what they mean:
+**CWE associées :** nombre de CWE associées à une catégorie par l'équipe du Top 10.
 
-**CWEs Mapped:** The number of CWEs mapped to a category by the Top Ten team.
+**Taux d'incidence :** pourcentage d'applications vulnérables à cette CWE parmi la population testée par l'organisation pour l'année concernée.
 
-**Incidence Rate:** Incidence rate is the percentage of applications vulnerable to that CWE from the population tested by that org for that year.
+**Exploitabilité pondérée :** sous-score d'exploitabilité des scores CVSSv2 et CVSSv3 attribués aux CVE associés à des CWE, normalisé et ramené à une échelle de 10 points.
 
-**Weighted Exploit:** The Exploit sub-score from CVSSv2 and CVSSv3 scores assigned to CVEs mapped to CWEs, normalized, and placed on a 10pt scale.
+**Impact pondéré :** sous-score d'impact des scores CVSSv2 et CVSSv3 attribués aux CVE associés à des CWE, normalisé et ramené à une échelle de 10 points.
 
-**Weighted Impact:** The Impact sub-score from CVSSv2 and CVSSv3 scores assigned to CVEs mapped to CWEs, normalized, and placed on a 10pt scale.
+**Couverture (des tests) :** pourcentage d'applications testées par toutes les organisations pour une CWE donnée.
 
-**(Testing) Coverage:** The percentage of applications tested by all organizations for a given CWE.
+**Total des occurrences :** nombre total d'applications dans lesquelles les CWE associées à une catégorie ont été trouvées.
 
-**Total Occurrences:** Total number of applications found to have the CWEs mapped to a category.
+**Total des CVE :** nombre total de CVE dans la base NVD qui ont été associés aux CWE elles-mêmes associées à une catégorie.
 
-**Total CVEs:** Total number of CVEs in the NVD DB that were mapped to the CWEs mapped to a category.
-
-**Formula:** (Max Incidence Rate % * 1000) + (Max Coverage % * 100) + (Avg Exploit * 10) + (Avg Impact * 20) + (Sum Occurrences / 10000) = Risk Score
+**Formule :** `(Taux d'incidence maximal % * 1000) + (Couverture maximale % * 100) + (Exploitabilité moyenne * 10) + (Impact moyen * 20) + (Total des occurrences / 10000) = Score de risque`

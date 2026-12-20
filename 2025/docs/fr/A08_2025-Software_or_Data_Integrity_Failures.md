@@ -1,32 +1,30 @@
-# A08:2025 Software or Data Integrity Failures ![icon](../assets/TOP_10_Icons_Final_Software_and_Data_Integrity_Failures.png){: style="height:80px;width:80px" align="right"}
+# A08:2025 Défaillances d'intégrité du logiciel ou des données ![icône](../assets/TOP_10_Icons_Final_Software_and_Data_Integrity_Failures.png){: style="height:80px;width:80px" align="right"}
 
-## Background. 
+## Contexte
 
-Software or Data Integrity Failures continues at #8, with a slight, clarifying name change from "Software *and* Data Integrity Failures". This category is focused on the failure to maintain trust boundaries and verify the integrity of software, code, and data artifacts at a lower level than Software Supply Chain Failures. This category focuses on making assumptions related to software updates and critical data, without verifying integrity. Notable Common Weakness Enumerations (CWEs) include *CWE-829: Inclusion of Functionality from Untrusted Control Sphere*, *CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes*, and *CWE-502: Deserialization of Untrusted Data*.
+Les défaillances d'intégrité du logiciel ou des données restent à la 8e place, avec un léger changement de nom destiné à clarifier la différence avec « défaillances d'intégrité du logiciel *et* des données ». Cette catégorie porte sur l'incapacité à maintenir les frontières de confiance et à vérifier l'intégrité des logiciels, du code et des artefacts de données, à un niveau plus bas que celui des défaillances de la chaîne d'approvisionnement logicielle. Elle concerne les hypothèses relatives aux mises à jour logicielles et aux données critiques, lorsqu'elles ne sont pas vérifiées. Parmi les CWE notables figurent *CWE-829 : Inclusion de fonctionnalités provenant d'une sphère de contrôle non fiable*, *CWE-915 : Modification incorrectement contrôlée d'attributs d'objets déterminés dynamiquement* et *CWE-502 : Désérialisation de données non fiables*.
 
-
-## Score table.
-
+## Tableau des scores
 
 <table>
   <tr>
-   <td>CWEs Mapped 
+   <td>CWE associées
    </td>
-   <td>Max Incidence Rate
+   <td>Taux d'incidence maximal
    </td>
-   <td>Avg Incidence Rate
+   <td>Taux d'incidence moyen
    </td>
-   <td>Max Coverage
+   <td>Couverture maximale
    </td>
-   <td>Avg Coverage
+   <td>Couverture moyenne
    </td>
-   <td>Avg Weighted Exploit
+   <td>Exploitabilité moyenne pondérée
    </td>
-   <td>Avg Weighted Impact
+   <td>Impact moyen pondéré
    </td>
-   <td>Total Occurrences
+   <td>Total des occurrences
    </td>
-   <td>Total CVEs
+   <td>Total des CVE
    </td>
   </tr>
   <tr>
@@ -51,72 +49,52 @@ Software or Data Integrity Failures continues at #8, with a slight, clarifying n
   </tr>
 </table>
 
+## Description
 
+Les défaillances d'intégrité du logiciel et des données concernent le code et l'infrastructure qui ne protègent pas contre le traitement de code ou de données invalides ou non fiables comme s'ils étaient fiables et valides. Par exemple, une application peut dépendre de plugins, bibliothèques ou modules provenant de sources, dépôts et réseaux de diffusion de contenu (CDN) non fiables. Un pipeline CI/CD non sécurisé qui ne consomme ni ne fournit de contrôles d'intégrité logicielle peut permettre un accès non autorisé, l'introduction de code non sécurisé ou malveillant, ou la compromission du système. Autre exemple : une CI/CD récupère du code ou des artefacts dans des emplacements non fiables et ne les vérifie pas avant utilisation (en contrôlant leur signature ou un mécanisme similaire). Enfin, de nombreuses applications intègrent désormais une fonctionnalité de mise à jour automatique : les mises à jour sont téléchargées sans vérification suffisante de leur intégrité, puis appliquées à l'application auparavant considérée comme fiable. Des attaquants pourraient téléverser leurs propres mises à jour pour qu'elles soient distribuées et exécutées sur toutes les installations. Un autre exemple concerne les objets ou les données encodés ou sérialisés dans une structure qu'un attaquant peut observer et modifier, ce qui crée une vulnérabilité de désérialisation non sécurisée.
 
-## Description. 
+## Comment s'en prémunir
 
-Software and data integrity failures relate to code and infrastructure that does not protect against invalid or untrusted code or data being treated as trusted and valid. An example of this is where an application relies upon plugins, libraries, or modules from untrusted sources, repositories, and content delivery networks (CDNs). An insecure CI/CD pipeline without consuming and providing software integrity checks can introduce the potential for unauthorized access, insecure or malicious code, or system compromise. Another example of this is a CI/CD that pulls code or artifacts from untrusted places and/or doesn’t verify them before use (by checking the signature or similar mechanism). Lastly, many applications now include auto-update functionality, where updates are downloaded without sufficient integrity verification and applied to the previously trusted application. Attackers could potentially upload their own updates to be distributed and run on all installations. Another example is where objects or data are encoded or serialized into a structure that an attacker can see and modify is vulnerable to insecure deserialization.
+* utiliser des signatures numériques ou des mécanismes similaires pour vérifier que le logiciel ou les données proviennent de la source attendue et n'ont pas été modifiés ;
+* s'assurer que les bibliothèques et dépendances, comme npm ou Maven, ne consomment que des dépôts fiables. Si votre profil de risque est élevé, envisager d'héberger un dépôt interne de référence, contrôlé et validé ;
+* s'assurer qu'un processus de revue du code et des changements de configuration est en place afin de réduire le risque d'introduire du code ou une configuration malveillante dans votre pipeline logiciel ;
+* s'assurer que le pipeline CI/CD dispose d'une séparation des responsabilités, d'une configuration et d'un contrôle d'accès appropriés afin de garantir l'intégrité du code circulant dans les processus de construction et de déploiement ;
+* s'assurer que des données sérialisées non signées ou non chiffrées ne sont pas reçues de clients non fiables puis utilisées sans contrôle d'intégrité ou signature numérique permettant de détecter leur altération ou la relecture de ces données sérialisées.
 
+## Exemples de scénarios d'attaque
 
-## How to prevent. 
+**Scénario n° 1 – Inclusion de fonctionnalités web provenant d'une source non fiable :** une entreprise utilise un fournisseur externe pour fournir des fonctionnalités d'assistance. Par commodité, elle dispose d'une correspondance DNS de `myCompany.SupportProvider.com` vers `support.myCompany.com`. Cela signifie que tous les cookies définis sur le domaine `myCompany.com`, y compris les cookies d'authentification, sont désormais envoyés au fournisseur d'assistance. Toute personne ayant accès à l'infrastructure de ce fournisseur peut voler les cookies de tous les utilisateurs ayant visité `support.myCompany.com` et mener une attaque de détournement de session.
 
+**Scénario n° 2 – Mise à jour non signée :** de nombreux routeurs domestiques, décodeurs, micrologiciels d'appareils et autres systèmes ne vérifient pas les mises à jour au moyen d'un micrologiciel signé. Les micrologiciels non signés sont une cible croissante pour les attaquants et la situation devrait empirer. Il s'agit d'une préoccupation majeure, car il n'existe souvent aucun mécanisme de remédiation autre que la correction dans une version ultérieure et l'attente de l'obsolescence des versions précédentes.
 
+**Scénario n° 3 – Utilisation d'un paquet provenant d'une source non fiable :** un développeur peine à trouver la version mise à jour d'un paquet recherché. Il le télécharge donc non pas depuis le gestionnaire de paquets habituel et fiable, mais depuis un site web. Le paquet n'est pas signé et il est donc impossible d'en garantir l'intégrité. Il contient du code malveillant.
 
-* Use digital signatures or similar mechanisms to verify the software or data is from the expected source and has not been altered.
-* Ensure libraries and dependencies, such as npm or Maven, are only consuming trusted repositories. If you have a higher risk profile, consider hosting an internal known-good repository that's vetted.
-* Ensure that there is a review process for code and configuration changes to minimize the chance that malicious code or configuration could be introduced into your software pipeline.
-* Ensure that your CI/CD pipeline has proper segregation, configuration, and access control to ensure the integrity of the code flowing through the build and deploy processes.
-* Ensure that unsigned or unencrypted serialized data is not received from untrusted clients and subsequently used without some form of integrity check or digital signature to detect tampering or replay of the serialized data.
+**Scénario n° 4 – Désérialisation non sécurisée :** une application React appelle un ensemble de microservices Spring Boot. Étant des programmeurs fonctionnels, les développeurs ont essayé de garantir l'immutabilité de leur code. La solution retenue consiste à sérialiser l'état utilisateur et à le transmettre dans chaque requête. Un attaquant remarque la signature « rO0 » d'un objet Java (en base64) et utilise le [Java Deserialization Scanner](https://github.com/federicodotta/Java-Deserialization-Scanner) pour obtenir l'exécution de code à distance sur le serveur d'application.
 
+## Références
 
-## Example attack scenarios. 
+* [Aide-mémoire OWASP : sécurité de la chaîne d'approvisionnement logicielle](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)
+* [Aide-mémoire OWASP : infrastructure as code](https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html)
+* [Aide-mémoire OWASP : désérialisation](https://wiki.owasp.org/index.php/Deserialization_Cheat_Sheet)
+* [Contrôles d'intégrité logicielle SAFECode](https://safecode.org/publication/SAFECode_Software_Integrity_Controls0610.pdf)
+* [Une cyberattaque « pire cauchemar » : l'histoire inconnue du piratage de SolarWinds](https://www.npr.org/2021/04/16/985439655/a-worst-nightmare-cyberattack-the-untold-story-of-the-solarwinds-hack)
+* [Compromission du téléverseur Bash de CodeCov](https://about.codecov.io/security-update)
+* [Securing DevOps, par Julien Vehent](https://www.manning.com/books/securing-devops)
+* [Désérialisation non sécurisée, par Tenendo](https://tenendo.com/insecure-deserialization/)
 
-**Scenario #1 Inclusion of Web Functionality from an Untrusted Source:** A company uses an external service provider to provide support functionality. For convenience, it has a DNS mapping for `myCompany.SupportProvider.com` to `support.myCompany.com`. This means that all cookies, including authentication cookies, set on the `myCompany.com` domain will now be sent to the support provider. Anyone with access to the support provider’s infrastructure can steal the cookies of all of your users that have visited `support.myCompany.com` and perform a session hijacking attack.
+## Liste des CWE associées
 
-**Scenario #2 Update without signing:** Many home routers, set-top boxes, device firmware, and others do not verify updates via signed firmware. Unsigned firmware is a growing target for attackers and is expected to only get worse. This is a major concern as many times there is no mechanism to remediate other than to fix in a future version and wait for previous versions to age out.
-
-**Scenario #3 Use of Package from an Untrusted Source:** A developer has trouble finding the updated version of a package they are looking for, so they download it not from the regular, trusted package manager, but from a website online. The package is not signed, and thus there is no opportunity to ensure integrity. The package includes malicious code.
-
-**Scenario #4 Insecure Deserialization:** A React application calls a set of Spring Boot microservices. Being functional programmers, they tried to ensure that their code is immutable. The solution they came up with is serializing the user state and passing it back and forth with each request. An attacker notices the "rO0" Java object signature (in base64) and uses the [Java Deserialization Scanner](https://github.com/federicodotta/Java-Deserialization-Scanner) to gain remote code execution on the application server.
-
-## References.
-
-* [OWASP Cheat Sheet: Software Supply Chain Security](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)
-* [OWASP Cheat Sheet: Infrastructure as Code](https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html)
-* [OWASP Cheat Sheet: Deserialization](https://wiki.owasp.org/index.php/Deserialization_Cheat_Sheet)
-* [SAFECode Software Integrity Controls](https://safecode.org/publication/SAFECode_Software_Integrity_Controls0610.pdf)
-* [A 'Worst Nightmare' Cyberattack: The Untold Story Of The SolarWinds Hack](https://www.npr.org/2021/04/16/985439655/a-worst-nightmare-cyberattack-the-untold-story-of-the-solarwinds-hack)
-* [CodeCov Bash Uploader Compromise](https://about.codecov.io/security-update)
-* [Securing DevOps by Julien Vehent](https://www.manning.com/books/securing-devops)
-* [Insecure Deserialization by Tenendo](https://tenendo.com/insecure-deserialization/)
-
-
-## List of Mapped CWEs
-
-* [CWE-345 Insufficient Verification of Data Authenticity](https://cwe.mitre.org/data/definitions/345.html)
-
-* [CWE-353 Missing Support for Integrity Check](https://cwe.mitre.org/data/definitions/353.html)
-
-* [CWE-426 Untrusted Search Path](https://cwe.mitre.org/data/definitions/426.html)
-
-* [CWE-427 Uncontrolled Search Path Element](https://cwe.mitre.org/data/definitions/427.html)
-
-* [CWE-494 Download of Code Without Integrity Check](https://cwe.mitre.org/data/definitions/494.html)
-
-* [CWE-502 Deserialization of Untrusted Data](https://cwe.mitre.org/data/definitions/502.html)
-
-* [CWE-506 Embedded Malicious Code](https://cwe.mitre.org/data/definitions/506.html)
-
-* [CWE-509 Replicating Malicious Code (Virus or Worm)](https://cwe.mitre.org/data/definitions/509.html)
-
-* [CWE-565 Reliance on Cookies without Validation and Integrity Checking](https://cwe.mitre.org/data/definitions/565.html)
-
-* [CWE-784 Reliance on Cookies without Validation and Integrity Checking in a Security Decision](https://cwe.mitre.org/data/definitions/784.html)
-
-* [CWE-829 Inclusion of Functionality from Untrusted Control Sphere](https://cwe.mitre.org/data/definitions/829.html)
-
-* [CWE-830 Inclusion of Web Functionality from an Untrusted Source](https://cwe.mitre.org/data/definitions/830.html)
-
-* [CWE-915 Improperly Controlled Modification of Dynamically-Determined Object Attributes](https://cwe.mitre.org/data/definitions/915.html)
-
-* [CWE-926 Improper Export of Android Application Components](https://cwe.mitre.org/data/definitions/926.html)
+* [CWE-345 Vérification insuffisante de l'authenticité des données](https://cwe.mitre.org/data/definitions/345.html)
+* [CWE-353 Prise en charge manquante du contrôle d'intégrité](https://cwe.mitre.org/data/definitions/353.html)
+* [CWE-426 Chemin de recherche non fiable](https://cwe.mitre.org/data/definitions/426.html)
+* [CWE-427 Élément de chemin de recherche non contrôlé](https://cwe.mitre.org/data/definitions/427.html)
+* [CWE-494 Téléchargement de code sans contrôle d'intégrité](https://cwe.mitre.org/data/definitions/494.html)
+* [CWE-502 Désérialisation de données non fiables](https://cwe.mitre.org/data/definitions/502.html)
+* [CWE-506 Code malveillant intégré](https://cwe.mitre.org/data/definitions/506.html)
+* [CWE-509 Réplication de code malveillant (virus ou ver)](https://cwe.mitre.org/data/definitions/509.html)
+* [CWE-565 Dépendance à des cookies sans validation ni contrôle d'intégrité](https://cwe.mitre.org/data/definitions/565.html)
+* [CWE-784 Dépendance à des cookies sans validation ni contrôle d'intégrité dans une décision de sécurité](https://cwe.mitre.org/data/definitions/784.html)
+* [CWE-829 Inclusion de fonctionnalités provenant d'une sphère de contrôle non fiable](https://cwe.mitre.org/data/definitions/829.html)
+* [CWE-830 Inclusion de fonctionnalités web provenant d'une source non fiable](https://cwe.mitre.org/data/definitions/830.html)
+* [CWE-915 Modification incorrectement contrôlée d'attributs d'objets déterminés dynamiquement](https://cwe.mitre.org/data/definitions/915.html)
+* [CWE-926 Exportation incorrecte de composants d'une application Android](https://cwe.mitre.org/data/definitions/926.html)
