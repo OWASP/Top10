@@ -12,7 +12,7 @@ En OWASP, encontrará gratuitas y abiertas:
 - [Hojas de ayuda (Cheat sheets)](https://cheatsheetseries.owasp.org/) en varios tópicos comunes.
 - [Reuniones de Capítulos](https://owasp.org/chapters/)
 - [Eventos, entrenamientos y conferencias](https://owasp.org/events/).
-- [Grupos de Google](próximamente)
+- [Grupos de Google](https://groups.google.com/g/owasp)
 
 Conozca más en: [https://www.owasp.org](https://www.owasp.org).
 
