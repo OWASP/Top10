@@ -20,7 +20,7 @@ Este é um renomeio do item Negação de Serviço (Denial of Service) de 2021. O
 
 Esta categoria representa uma fraqueza sistêmica na forma como as aplicações respondem ao estresse, falhas e casos extremos, resultando na incapacidade de se recuperar de uma falha. Quando uma aplicação não lida adequadamente, não resiste ou não se recupera de condições inesperadas, restrições de recursos e outros eventos adversos, isso pode facilmente resultar em problemas de disponibilidade (mais comum), mas também em corrupção de dados, divulgação de dados sensíveis, falhas em cascata e/ou _bypass_ de controles de segurança.
 
-Além disso, a categoria [X02:2025 Falhas de Gerenciamento de Memória](#x022025-falhas-de-gerenciamento-de-memória) também pode levar à falha da aplicação ou até de todo o sistema.
+Além disso, a categoria [X02:2025 Falhas de Gerenciamento de Memória](#x022025-falhas-de-gerenciamento-de-memoria) também pode levar à falha da aplicação ou até de todo o sistema.
 
 ### Como Prevenir
 

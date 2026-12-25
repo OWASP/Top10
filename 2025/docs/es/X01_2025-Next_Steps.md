@@ -64,7 +64,7 @@ Este es un cambio de nombre de la Denegación de Servicio (Denial of Service) de
 
 Esta categoría representa una debilidad sistémica en la forma en que las aplicaciones responden al estrés, las fallas y los casos extremos de los que no pueden recuperarse. Cuando una aplicación no maneja, resiste o se recupera con elegancia de condiciones inesperadas, restricciones de recursos y otros eventos adversos, puede resultar fácilmente en problemas de disponibilidad (lo más común), pero también en corrupción de datos, divulgación de datos sensibles, fallas en cascada y/o elusión de controles de seguridad.
 
-Además, [X02:2025 Fallas en la Gestión de Memoria](#x022025-memory-management-failures) también pueden provocar la falla de la aplicación o incluso de todo el sistema.
+Además, [X02:2025 Fallas en la Gestión de Memoria](#x022025-fallas-en-la-gestion-de-memoria) también pueden provocar la falla de la aplicación o incluso de todo el sistema.
 
 ### Cómo prevenir 
 
@@ -219,7 +219,7 @@ Las fallas en el manejo de memoria pueden ocurrir cuando:
 * Se utilizan variables no inicializadas.
 * Se producen fugas de memoria (memory leaks) o se agota de otro modo toda la memoria disponible por error hasta que la aplicación falla.
 
-Las fallas en el manejo de memoria pueden provocar la falla de la aplicación o incluso de todo el sistema, consulte también [X01:2025 Falta de Resiliencia de la Aplicación](#x012025-lack-of-application-resilience).
+Las fallas en el manejo de memoria pueden provocar la falla de la aplicación o incluso de todo el sistema, consulte también [X01:2025 Falta de Resiliencia de la Aplicación](#x012025-falta-de-resiliencia-de-la-aplicacion).
 
 
 ### Cómo prevenir

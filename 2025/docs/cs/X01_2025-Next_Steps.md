@@ -63,7 +63,7 @@ Jde o přejmenování kategorie „Odmítnutí služby“ (Denial of Service) z 
 
 Tato kategorie představuje systémovou slabinu v tom, jak aplikace reagují na zátěž, selhání a hraniční případy, z nichž se nedokážou zotavit. Pokud aplikace nedokáže neočekávané stavy, omezení zdrojů a další nepříznivé události řádně zvládnout, ustát je nebo se z nich zotavit, může to snadno vést k problémům s dostupností (nejčastěji), ale také k poškození dat, úniku citlivých informací, kaskádovým selháním nebo obejití bezpečnostních kontrol.
 
-Kromě toho mohou X02:2025 Selhání správy paměti [X02:2025 Selhání správy paměti (Memory Management Failures)](#x022025-memory-management-failures) vést také k selhání aplikace nebo dokonce celého systému.
+Kromě toho mohou X02:2025 Selhání správy paměti [X02:2025 Selhání správy paměti (Memory Management Failures)](#x022025-selhani-spravy-pameti-memory-management-failures) vést také k selhání aplikace nebo dokonce celého systému.
 
 ### Jak tomu zabránit 
 
@@ -218,7 +218,7 @@ K selhání správy paměti může dojít, když:
 * Použijete neinicializované proměnné.
 * Způsobíte únik paměti nebo jinak chybně vyčerpáte veškerou dostupnou paměť, až aplikace selže.
 
-Selhání správy paměti může vést k selhání aplikace nebo dokonce celého systému, viz také [X01:2025 – Nedostatečná odolnost aplikací (Lack of Application Resilience)](#x012025-lack-of-application-resilience).
+Selhání správy paměti může vést k selhání aplikace nebo dokonce celého systému, viz také [X01:2025 – Nedostatečná odolnost aplikací (Lack of Application Resilience)](#x012025-nedostatecna-odolnost-aplikaci-lack-of-application-resilience).
 
 
 ### Jak tomu zabránit 
