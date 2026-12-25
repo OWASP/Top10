@@ -140,7 +140,7 @@ Cada organización debe garantizar un plan continuo para monitorear, triar y apl
 
 ## Referencias
 
-* [Estándar de Verificación de Seguridad en Aplicaciones de OWASP: V15 Arquitectura y Codificación Segura] (OWASP Application Security Verification Standard (ASVS)) (https://owasp.org/www-project-application-security-verification-standard/)
+* [Estándar de Verificación de Seguridad en Aplicaciones de OWASP: V15 Arquitectura y Codificación Segura](https://owasp.org/www-project-application-security-verification-standard/)
 * [Serie de guías rápidas de OWASP: SBOM de Gráfico de Dependencias](https://cheatsheetseries.owasp.org/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.html)
 * [Serie de guías rápidas de OWASP: Gestión de Dependencias Vulnerables](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html)
 * [OWASP Dependency-Track](https://owasp.org/www-project-dependency-track/)

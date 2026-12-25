@@ -106,10 +106,10 @@ Deben implementarse procesos de instalación seguros, que incluyan:
 
 * [Guía de Pruebas de OWASP: Gestión de la Configuración](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README)
 * [Guía de Pruebas de OWASP: Pruebas de Códigos de Error](https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/01-Testing_For_Improper_Error_Handling)
-* [Estándar de Verificación de Seguridad en Aplicaciones V13 Configuración] (OWASP Application Security Verification Standard (ASVS)) (https://github.com/OWASP/ASVS/blob/master/5.0/en/0x22-V13-Configuration.md)
-* [Guía de NIST para el Bastionado General de Servidores](Guide to General Server Security)(https://csrc.nist.gov/publications/detail/sp/800-123/final)
-* [Guías/Benchmarks de Configuración de Seguridad de CIS] (CIS Benchmarks List)(https://www.cisecurity.org/cis-benchmarks/)
-* [Descubrimiento y Enumeración de Cubos Amazon S3](AWS S3 Bucket Discovery)(https://blog.websecurify.com/2017/10/aws-s3-bucket-discovery.html)
+* [Estándar de Verificación de Seguridad en Aplicaciones V13 Configuración](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x22-V13-Configuration.md)
+* [Guía de NIST para el Bastionado General de Servidores](https://csrc.nist.gov/publications/detail/sp/800-123/final)
+* [Guías/Benchmarks de Configuración de Seguridad de CIS](https://www.cisecurity.org/cis-benchmarks/)
+* [Descubrimiento y Enumeración de Cubos Amazon S3](https://blog.websecurify.com/2017/10/aws-s3-bucket-discovery.html)
 * ScienceDirect: Security Misconfiguration
 
 ## Lista de CWE Mapeados
