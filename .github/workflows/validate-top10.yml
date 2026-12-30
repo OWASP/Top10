@@ -1,0 +1,53 @@
+name: Validate Top 10
+
+on:
+  pull_request:
+    paths:
+      - "2025/**"
+      - "2021/**"
+      - "scripts/validate_top10.py"
+      - "tests/**"
+      - ".github/workflows/validate-top10.yml"
+  push:
+    branches:
+      - master
+    paths:
+      - "2025/**"
+      - "2021/**"
+      - "scripts/validate_top10.py"
+      - "tests/**"
+      - ".github/workflows/validate-top10.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-top10-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Consistency & i18n parity check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      # Only PyYAML is needed for the validator (already pulled in by MkDocs in requirements.txt).
+      - name: Install PyYAML
+        run: python -m pip install --disable-pip-version-check PyYAML
+
+      - name: Run validator unit tests (blocking)
+        run: python -m unittest discover -s tests -v
+
+      - name: Audit OWASP Top 10:2025 (advisory)
+        run: python scripts/validate_top10.py --edition 2025 --format github --advisory

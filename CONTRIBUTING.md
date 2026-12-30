@@ -171,4 +171,17 @@ These redirects are created by `scripts/generate-redirects.sh` during the build 
 - Change the port: `make serve-2021 port=8080`
 - Or stop the process using the port
 
+### Automated Validation
+
+A read-only Python consistency and i18n parity validator (`scripts/validate_top10.py`) checks `mkdocs.yml`, locale file/icon parity, score tables, mapped CWE lists, Introduction cross-references, and relative/anchor links without modifying content or making network calls (requires Python 3 and `PyYAML`).
+
+- **Audit the full 2025 edition (non-zero exit on errors):**
+    `python scripts/validate_top10.py --edition 2025`
+- **Audit a single translation locale (useful before opening a translation PR):**
+    `python scripts/validate_top10.py --edition 2025 --locale fr`
+- **Emit JSON output in advisory mode (always exits 0):**
+    `python scripts/validate_top10.py --edition 2025 --format json --advisory`
+- **Run the validator unit test suite:**
+    `python -m unittest discover -s tests -v`
+
 For more details, see [REORGANIZATION-2025.md](REORGANIZATION-2025.md).
