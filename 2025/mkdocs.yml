@@ -182,6 +182,27 @@ plugins:
             A09 Security Logging and Alerting Failures: A09 Falhas de Registro e Monitoramento de Segurança
             A10 Mishandling of Exceptional Conditions: A10 Tratamento Incorreto de Condições Excepcionais
             Next Steps: Próximos Passos
+        - locale: ro
+          name: ro - Română
+          build: true
+          nav_translations:
+            Home: Acasă
+            Introduction: Introducere
+            About OWASP: Despre OWASP
+            What are Application Security Risks?: Ce riscuri de securitate au aplicațiile?
+            Establishing a Modern Application Security Program: Cum creezi un program modern de securitate a aplicațiilor
+            Top 10:2025 List: Lista Top 10:2025
+            A01 Broken Access Control: A01 Control defectuos al accesului
+            A02 Security Misconfiguration: A02 Setări de securitate greșite
+            A03 Software Supply Chain Failures: A03 Probleme în lanțul de aprovizionare cu software
+            A04 Cryptographic Failures: A04 Erori de criptografie
+            A05 Injection: A05 Injecție
+            A06 Insecure Design: A06 Proiectare nesigură
+            A07 Authentication Failures: A07 Erori de autentificare
+            A08 Software or Data Integrity Failures: A08 Probleme de integritate a software-ului sau a datelor
+            A09 Security Logging and Alerting Failures: A09 Probleme cu jurnalele și alertele de securitate
+            A10 Mishandling of Exceptional Conditions: A10 Tratarea greșită a situațiilor excepționale
+            Next Steps: Pașii următori
         - locale: zh-Hant
           name: zh-Hant - 简体中文
           build: true
@@ -260,6 +281,9 @@ extra:
     - name: pt-BR - (Português Brasil)
       link: ./pt-BR/
       lang: pt-BR
+    - name: ro - Română
+      link: ./ro/
+      lang: ro
     - name: zh-Hant - 简体中文
       link: ./zh-Hant/
       lang: zh-Hant
