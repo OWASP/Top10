@@ -14,7 +14,48 @@ Este é um renomeio do item Negação de Serviço (Denial of Service) de 2021. O
 
 ### Tabela de Pontuação
 
-[Mesmos valores da tabela original: 16 CWEs, Incidência Média 4,55%, Total de Ocorrências 865.066, etc.]
+<table>
+  <tr>
+   <td>CWEs Mapeadas
+   </td>
+   <td>Taxa Máx. de Incidência
+   </td>
+   <td>Taxa Média de Incidência
+   </td>
+   <td>Cobertura Máxima
+   </td>
+   <td>Cobertura Média
+   </td>
+   <td>Exploit Médio Ponderado
+   </td>
+   <td>Impacto Médio Ponderado
+   </td>
+   <td>Total de Ocorrências
+   </td>
+   <td>Total de CVEs
+   </td>
+  </tr>
+  <tr>
+   <td>16
+   </td>
+   <td>20,05%
+   </td>
+   <td>4,55%
+   </td>
+   <td>86,01%
+   </td>
+   <td>41,47%
+   </td>
+   <td>7,92
+   </td>
+   <td>3,49
+   </td>
+   <td>865.066
+   </td>
+   <td>4.423
+   </td>
+  </tr>
+</table>
 
 ### Descrição
 
@@ -39,7 +80,7 @@ Para prevenir este tipo de vulnerabilidade, você deve projetar seus sistemas pr
 - Implemente monitoramento, observabilidade e alertas.
 - Filtre endereços de remetentes inválidos de acordo com a RFC 2267.
 - Bloqueie _botnets_ conhecidas por impressões digitais (_fingerprints_), IPs ou dinamicamente por comportamento.
-- Prova de Trabalho (_Proof-of-Work_): inicie operações que consomem recursos no lado do _atacante_, o que não impacta grandes usuários normais, mas afeta bots que tentam enviar uma quantidade enorme de requisições.
+- Prova de Trabalho (_Proof-of-Work_): inicie operações que consomem recursos no lado do _atacante_, sem grande impacto para usuários normais, mas afetando bots que tentam enviar uma quantidade enorme de requisições.
 - Limite o tempo de sessão no servidor baseado em inatividade e um _timeout_ final.
 
 ---
@@ -49,6 +90,51 @@ Para prevenir este tipo de vulnerabilidade, você deve projetar seus sistemas pr
 ### Contexto
 
 Linguagens como Java, C#, JavaScript/TypeScript (node.js), Go e o Rust "seguro" são resilientes à memória (_memory safe_). Problemas de gerenciamento de memória tendem a ocorrer em linguagens que não possuem essa segurança, como C e C++. Esta categoria teve a pontuação mais baixa na pesquisa da comunidade e baixa nos dados, apesar de ter o terceiro maior número de CVEs relacionados. Acreditamos que isso se deva à predominância de aplicações web sobre as aplicações desktop tradicionais. Vulnerabilidades de gerenciamento de memória frequentemente possuem as pontuações CVSS mais altas.
+
+### Tabela de Pontuação
+
+<table>
+  <tr>
+   <td>CWEs Mapeadas
+   </td>
+   <td>Taxa Máx. de Incidência
+   </td>
+   <td>Taxa Média de Incidência
+   </td>
+   <td>Cobertura Máxima
+   </td>
+   <td>Cobertura Média
+   </td>
+   <td>Exploit Médio Ponderado
+   </td>
+   <td>Impacto Médio Ponderado
+   </td>
+   <td>Total de Ocorrências
+   </td>
+   <td>Total de CVEs
+   </td>
+  </tr>
+  <tr>
+   <td>24
+   </td>
+   <td>2,96%
+   </td>
+   <td>1,13%
+   </td>
+   <td>55,62%
+   </td>
+   <td>28,45%
+   </td>
+   <td>6,75
+   </td>
+   <td>4,82
+   </td>
+   <td>220.414
+   </td>
+   <td>30.978
+   </td>
+  </tr>
+</table>
 
 ### Descrição
 
@@ -71,7 +157,7 @@ Se você não puder usar uma linguagem segura:
 - Monitore a aplicação em busca de vazamentos de memória (_memory leaks_).
 - Valide cuidadosamente todas as entradas do sistema.
 - Prefira funções mais seguras (ex: em C, prefira `strncpy()` em vez de `strcpy()`).
-- Fixe todos os erros _e_ avisos (_warnings_) do compilador. Não ignore avisos apenas porque o programa compilou.
+- Corrija todos os erros _e_ avisos (_warnings_) do compilador. Não ignore avisos apenas porque o programa compilou.
 
 ---
 
