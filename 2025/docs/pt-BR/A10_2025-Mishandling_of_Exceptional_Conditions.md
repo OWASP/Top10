@@ -85,7 +85,7 @@ Se possível, toda a sua organização deve tratar condições excepcionais da m
 
 OWASP MASVS‑RESILIENCE
 
-- [OWASP Cheat Sheet: Logging](https://cheatsheetseries.owasp.org/cheatsheets/Application_Logging_Vocabulary_Cheat_Sheet.html)
+- [OWASP Cheat Sheet: Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
 - [OWASP Cheat Sheet: Error Handling](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)
 
